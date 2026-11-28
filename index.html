@@ -22,6 +22,7 @@ nav{position:sticky;top:0;z-index:50;background:rgba(251,248,241,.94);backdrop-f
 nav .wrap{display:flex;align-items:center;gap:18px;padding-top:12px;padding-bottom:12px}
 .brand{font-family:Fraunces,serif;font-weight:700;font-size:20px;color:var(--ink);text-decoration:none}
 .brand span{color:var(--teal)}
+.lang{border:1.5px solid var(--teal);border-radius:999px;padding:7px 12px;font-weight:700;color:var(--teal);text-decoration:none;font-size:13px}
 nav .links{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
 nav .links a{padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px}
 nav .links a:hover{background:#efe7d6}
@@ -97,7 +98,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
 <body>
 <nav><div class="wrap">
 <a class="brand" href="#top">Family Trips <span>2027</span></a>
-<div class="links"><a href="#compare">Compare</a><a href="#spain">Spain</a><a href="#florida">Disney, Florida</a><a href="#rio">Rio</a></div>
+<div class="links"><a class="lang" href="pt.html">PT-BR</a><a href="#compare">Compare</a><a href="#spain">Spain</a><a href="#florida">Disney, Florida</a><a href="#rio">Rio</a></div>
 </div></nav>
 
 <header class="hero wrap" id="top">
@@ -144,11 +145,11 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
 <article class="card">
 <img loading="lazy" src="https://www.passeios.org/wp-content/uploads/2021/06/Praia-de-Camboinhas.jpg" alt="Camboinhas beach, Niteroi">
 <div class="body"><h3>Rio</h3>
-<div class="price">$9,600 – $10,700 <small>Piratininga · total</small></div>
+<div class="price">$9,500 – $10,600 <small>Piratininga · total</small></div>
 <div class="facts">
 <div><b>Dates</b>Feb 18 – Mar 12, 2027</div><div><b>Nights</b>22</div>
 <div><b>Flight</b>Air Transat direct, 10h</div><div><b>Distance</b>8,207 km</div>
-<div><b>Weather</b>Highs 31–32°C, sea 25°C</div><div><b>Per day</b>About $437 – $486</div>
+<div><b>Weather</b>Highs 31–32°C, sea 25°C</div><div><b>Per day</b>About $432 – $483</div>
 </div>
 <p>A long beach stay in Niterói, eating out on weekends only.</p>
 <a class="btn" href="#rio">See the Rio plan</a></div></article>
@@ -159,20 +160,21 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
 <tr><th></th><th>Spain</th><th>Disney, Florida</th><th>Rio</th></tr>
 <tr><td><b>Dates</b></td><td>Apr 13 – May 1, 2027</td><td>May 9 – 23, 2027</td><td>Feb 18 – Mar 12, 2027</td></tr>
 <tr><td><b>Nights</b></td><td>17</td><td>14</td><td>22</td></tr>
-<tr><td><b>Total</b></td><td>$13,900 – $15,100</td><td>$13,700 – $16,400 Orlando · $12,200 – $14,200 beach only</td><td>$9,600 – $10,700 Piratininga · $12,000 – $12,900 Camboinhas</td></tr>
+<tr><td><b>Total</b></td><td>$13,900 – $15,100</td><td>$13,700 – $16,400 Orlando · $12,200 – $14,200 beach only</td><td>$9,500 – $10,600 Piratininga · $11,900 – $12,800 Camboinhas</td></tr>
 <tr><td><b>Flight</b></td><td>$3,294 · Air Transat direct · 7h</td><td>$2,742 Basic · $3,267 Standard · Air Canada nonstop · 3h 20m</td><td>$4,069 · Air Transat direct · 10h</td></tr>
 <tr><td><b>Flight distance</b></td><td>5,546 km</td><td>1,999 km</td><td>8,207 km</td></tr>
 <tr><td><b>Places</b></td><td>Madrid, Granada, Valencia, Barcelona</td><td>Orlando and Cocoa Beach</td><td>Piratininga or Camboinhas, Niterói</td></tr>
 <tr><td><b>Temperature</b></td><td>Highs 21–24°C · Sea 17–18°C</td><td>High about 31°C · Sea 25–26°C</td><td>Highs 31–32°C · Sea 25°C</td></tr>
 <tr><td><b>Stays</b></td><td>$6,499 for 4 apartments</td><td>$2,673 Orlando house · $4,638 beach house</td><td>$3,072 Piratininga · $5,592 Camboinhas</td></tr>
 <tr><td><b>Food</b></td><td>$2,100 – $2,600</td><td>$2,800 – $3,500</td><td>$1,910 – $2,600, weekends out</td></tr>
-<tr><td><b>Getting around</b></td><td>Trains, 3 legs</td><td>Rental car</td><td>Uber, 2 cars for the family</td></tr>
+<tr><td><b>Getting around</b></td><td>Trains, 3 legs</td><td>Rental car</td><td>Uber, one bigger car</td></tr>
+<tr><td><b>Safety index</b></td><td>48–71 (Numbeo)</td><td>51 Orlando</td><td>25 Rio de Janeiro</td></tr>
 </table></div>
 
 <h3 style="margin-top:28px">Total cost, compared</h3>
 <div class="bars">
-<div class="bar-row"><span>Rio · Piratininga</span><div class="bar"><i style="width:62%"></i></div><span>$9,600 – $10,700</span></div>
-<div class="bar-row"><span>Rio · Camboinhas</span><div class="bar"><i style="width:76%"></i></div><span>$12,000 – $12,900</span></div>
+<div class="bar-row"><span>Rio · Piratininga</span><div class="bar"><i style="width:60%"></i></div><span>$9,500 – $10,600</span></div>
+<div class="bar-row"><span>Rio · Camboinhas</span><div class="bar"><i style="width:75%"></i></div><span>$11,900 – $12,800</span></div>
 <div class="bar-row"><span>Spain</span><div class="bar"><i style="width:88%"></i></div><span>$13,900 – $15,100</span></div>
 <div class="bar-row"><span>Disney, Florida</span><div class="bar"><i style="width:97%"></i></div><span>$13,700 – $16,400</span></div>
 </div>
@@ -201,7 +203,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
 <span class="chip">Flight <b>$3,294</b></span>
 <span class="chip">Stays <b>$6,499</b></span>
 <span class="chip">Highs <b>21–24°C</b></span>
-<span class="chip">Sea <b>17–18°C</b></span>
+<span class="chip">Sea <b>17–18°C</b></span><span class="chip">Safety <b>48–71</b></span>
 </div>
 
 <div class="grid2">
@@ -281,6 +283,17 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
 
 <h3 style="margin:24px 0 12px">Weather</h3>
 <p>May average highs: Madrid 22.2°C, Granada 24°C, Valencia 23.4°C, Barcelona 21.1°C. The sea in Barcelona and Valencia is about 17–18°C, so beach play works and swimming is still cool. Bring a light jacket for mornings in Madrid and Granada.</p>
+
+<h3 style="margin:24px 0 12px">🛡 Safety</h3>
+<p><b>Safety Index (Numbeo, 0–100, higher is safer), 2026:</b> Madrid 71, Granada 63, Valencia 62, Barcelona 48. Barcelona scores lower mainly because of pickpocketing in tourist areas. The index is based on crowdsourced perceptions, not official crime statistics.</p>
+<p><b>Canada travel advice:</b> Spain, exercise a high degree of caution, mainly for petty crime and terrorism.</p>
+<ul>
+<li>Pickpockets work the busy spots in Barcelona (La Rambla, Sagrada Família, the metro), Madrid (Sol, Gran Vía) and on trains. Keep bags in front, phones in a front pocket, and nothing valuable in a back pocket.</li>
+<li>Use the hotel or apartment safe for passports and spare cards. Carry a copy of your passport instead of the original when you go out.</li>
+<li>Trains and metros are safe. At night, stick to well-lit main streets and take a taxi or Uber back to the apartment.</li>
+<li>Emergency number: <b>112</b>.</li>
+</ul>
+<p class="note">Sources: <a href="https://www.numbeo.com/crime/rankings.jsp?title=2026-mid&displayColumn=1">Numbeo Safety Index 2026</a> · <a href="https://travel.gc.ca/travelling/advisories">Government of Canada travel advisories</a></p>
 </div>
 </article>
 </section>
@@ -298,7 +311,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
 <span class="chip">Beach only <b>$12,200 – $14,200</b></span>
 <span class="chip">Flight <b>$2,742 Basic</b></span>
 <span class="chip">High <b>about 31°C</b></span>
-<span class="chip">Sea <b>25–26°C</b></span>
+<span class="chip">Sea <b>25–26°C</b></span><span class="chip">Safety <b>51</b></span>
 </div>
 
 <div class="grid2">
@@ -369,6 +382,17 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
 
 <h3 style="margin:24px 0 12px">Weather</h3>
 <p>Orlando averages 88.4°F by afternoon in May, about 31°C, with 5.7 rain days. The sea off the Space Coast averages 79.5°F at its daily peak, about 26°C, and Cocoa Beach sea is about 25°C in May. Swimming is warm, with afternoon storms starting to appear.</p>
+
+<h3 style="margin:24px 0 12px">🛡 Safety</h3>
+<p><b>Safety Index (Numbeo, 0–100, higher is safer), 2026:</b> Orlando 51. Cocoa Beach has no separate index, it is a small beach town.</p>
+<p><b>Canada travel advice:</b> United States, take normal security precautions.</p>
+<ul>
+<li>Lock the rental car and leave nothing visible inside it. The theme parks and resort areas are patrolled and safe.</li>
+<li>At the beach, swim near lifeguards and watch for rip currents. Use sunscreen and get out of the water when afternoon storms roll in.</li>
+<li>Do not swim in lakes and ponds, Florida has alligators. Keep children away from the water's edge at dusk.</li>
+<li>Emergency number: <b>911</b>.</li>
+</ul>
+<p class="note">Sources: <a href="https://www.numbeo.com/crime/rankings.jsp?title=2026-mid&displayColumn=1">Numbeo Safety Index 2026</a> · <a href="https://travel.gc.ca/travelling/advisories">Government of Canada travel advisories</a></p>
 </div>
 </article>
 </section>
@@ -382,11 +406,11 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
 </div>
 <div class="inner">
 <div class="chips">
-<span class="chip">Piratininga total <b>$9,600 – $10,700</b></span>
-<span class="chip">Camboinhas total <b>$12,000 – $12,900</b></span>
+<span class="chip">Piratininga total <b>$9,500 – $10,600</b></span>
+<span class="chip">Camboinhas total <b>$11,900 – $12,800</b></span>
 <span class="chip">Flight <b>$4,069</b></span>
 <span class="chip">Highs <b>31–32°C</b></span>
-<span class="chip">Sea <b>25°C</b></span>
+<span class="chip">Sea <b>25°C</b></span><span class="chip">Safety <b>25</b></span>
 </div>
 
 <div class="grid2">
@@ -404,8 +428,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
 </div>
 <div class="panel">
 <h3>🚕 Getting around</h3>
-<p>Uber from Galeão airport averages R$102 to central Niterói, about 44 minutes. Camboinhas and Piratininga are further east, so expect <b>R$130 – R$180 for one car, one way</b>.</p>
-<p>A standard UberX takes 4 passengers. The family is 5 people plus luggage, so the airport trip needs <b>2 UberX cars or a larger van, about $130 – $180 CAD both ways</b>. The same limit applies to any Uber during the stay.</p>
+<p>Uber from Galeão airport averages R$102 to central Niterói, about 44 minutes. Camboinhas and Piratininga are further east, so expect <b>R$130 – R$180 one way</b>.</p>
+<p>One bigger car from Uber fits the whole family, luggage included, so the airport trip is <b>one car, about $65 – $90 CAD both ways</b>. Book the bigger car option in the app.</p>
 </div>
 </div>
 
@@ -448,13 +472,24 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
 <tr><td>House, 22 nights</td><td>$3,072</td><td>$5,592</td></tr>
 <tr><td>Electricity and water, metered</td><td>$140 – $280</td><td>Included</td></tr>
 <tr><td>Food, weekends out only</td><td>$1,910 – $2,600</td><td>$1,910 – $2,600</td></tr>
-<tr><td>Uber, airport both ways</td><td>$130 – $180</td><td>$130 – $180</td></tr>
+<tr><td>Uber, airport both ways</td><td>$65 – $90</td><td>$65 – $90</td></tr>
 <tr><td>Local Uber, activities and misc</td><td>$300 – $500</td><td>$300 – $500</td></tr>
-<tr><td><b>Total</b></td><td><b>$9,600 – $10,700</b></td><td><b>$12,000 – $12,900</b></td></tr>
+<tr><td><b>Total</b></td><td><b>$9,500 – $10,600</b></td><td><b>$11,900 – $12,800</b></td></tr>
 </table></div>
 
 <h3 style="margin:24px 0 12px">Weather</h3>
 <p>February is the warmest month, with average highs of 32°C. March average high is 31°C. The sea is about 25°C in February and March, warm for swimming. February is Carnival month, and Feb 18 falls after Carnival.</p>
+
+<h3 style="margin:24px 0 12px">🛡 Safety</h3>
+<p><b>Safety Index (Numbeo, 0–100, higher is safer), 2026:</b> Rio de Janeiro 25, one of the lowest in the world in the ranking. Niterói has no separate index, it is quieter and more residential than Rio de Janeiro city.</p>
+<p><b>Canada travel advice:</b> Brazil, exercise a high degree of caution, with regional advisories.</p>
+<ul>
+<li>Stay in the residential areas of Camboinhas and Piratininga. Do not enter favelas.</li>
+<li>Do not walk alone at night or on empty stretches of beach. Use the bigger Uber car instead of walking at night.</li>
+<li>No flashy jewellery, keep phones out of sight. Take only what you need to the beach.</li>
+<li>Emergency numbers: police <b>190</b>, ambulance <b>192</b>.</li>
+</ul>
+<p class="note">Sources: <a href="https://www.numbeo.com/crime/rankings.jsp?title=2026-mid&displayColumn=1">Numbeo Safety Index 2026</a> · <a href="https://travel.gc.ca/travelling/advisories">Government of Canada travel advisories</a></p>
 </div>
 </article>
 </section>
@@ -524,7 +559,7 @@ function flightLine(m,a,b,label,bend){
 const TRIPS={
 spain:{name:'Spain',img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/SF_maig_2_cropped.jpg/960px-SF_maig_2_cropped.jpg',price:'$13,900 – $15,100',dates:'Apr 13 – May 1, 2027',nights:'17 nights',flight:'Air Transat direct, 7h · 5,546 km',temp:'Highs 21–24°C · Sea 17–18°C',link:'#spain'},
 florida:{name:'Disney, Florida',img:'https://a.mktgcdn.com/p/uJ28dfAJ_HtVhMvjVL4N98n8Wj9LUhbSJTy9Ns-WvA8/2048x1365.jpg',price:'$13,700 – $16,400',dates:'May 9 – 23, 2027',nights:'14 nights',flight:'Air Canada nonstop, 3h 20m · 1,999 km',temp:'High about 31°C · Sea 25–26°C',link:'#florida'},
-rio:{name:'Rio',img:'https://www.passeios.org/wp-content/uploads/2021/06/Praia-de-Camboinhas.jpg',price:'$9,600 – $10,700',dates:'Feb 18 – Mar 12, 2027',nights:'22 nights',flight:'Air Transat direct, 10h · 8,207 km',temp:'Highs 31–32°C · Sea 25°C',link:'#rio'}};
+rio:{name:'Rio',img:'https://www.passeios.org/wp-content/uploads/2021/06/Praia-de-Camboinhas.jpg',price:'$9,500 – $10,600',dates:'Feb 18 – Mar 12, 2027',nights:'22 nights',flight:'Air Transat direct, 10h · 8,207 km',temp:'Highs 31–32°C · Sea 25°C',link:'#rio'}};
 function renderCompare(){
   const sel=[...document.querySelectorAll('.cmp:checked')].map(c=>c.value);
   const out=document.getElementById('compareOut');

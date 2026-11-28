@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viagens em Família 2027 — Espanha · Disney, Flórida · Rio</title>
+<meta name="description" content="Três viagens em família para 2027, lado a lado: Espanha, Disney na Flórida e Rio de Janeiro. Voos, estadias, comida, custos e mapas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144.600;9..144.700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--ink:#1d2a2a;--muted:#5b6b6b;--sand:#f6efe3;--card:#fff;--teal:#0f766e;--teal-d:#0b5e57;--coral:#e07856;--sun:#f2b705;--line:#e5ddd0;--radius:18px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fbf8f1;line-height:1.55}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0 0 8px}
+p{margin:0 0 10px}
+a{color:var(--teal)}
+img{display:block;max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:50;background:rgba(251.248,241,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding-top:12px;padding-bottom:12px}
+.brand{font-family:Fraunces,serif;font-weight:700;font-size:20px;color:var(--ink);text-decoration:none}
+.brand span{color:var(--teal)}
+.lang{border:1.5px solid var(--teal);border-radius:999px;padding:7px 12px;font-weight:700;color:var(--teal);text-decoration:none;font-size:13px}
+nav .links{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav .links a{padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px}
+nav .links a:hover{background:#efe7d6}
+.hero{padding:44px 0 8px}
+.hero h1{font-size:clamp(38px,6vw,64px);max-width:760px}
+.hero p.lede{font-size:19px;color:var(--muted);max-width:720px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 24px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:600}
+.chip b{color:var(--teal)}
+.photostrip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:8px}
+.photostrip figure{margin:0;position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3}
+.photostrip img{width:100%;height:100%;object-fit:cover}
+.photostrip figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;color:#fff;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+section{padding:34px 0}
+.section-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.section-head h2{font-size:32px}
+.section-head p{color:var(--muted);margin:0}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:23px}
+.price{font-size:26px;font-weight:800}
+.price small{font-size:13px;color:var(--muted);font-weight:600}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:14px}
+.facts div b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:999px;margin-top:auto;text-align:center}
+.btn:hover{background:var(--teal-d)}
+.btn.ghost{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:14.5px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#efe9db;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+tr:last-child td{border-bottom:0}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+.bars{display:grid;gap:10px;margin-top:14px}
+.bar-row{display:grid;grid-template-columns:170px 1fr 110px;gap:12px;align-items:center;font-size:14px}
+.bar{height:16px;background:#eee5d3;border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:999px}
+.bar-row:nth-child(2) .bar i{background:var(--coral)}
+.bar-row:nth-child(3) .bar i{background:var(--sun)}
+.trip{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-bottom:36px}
+.trip .banner{position:relative;min-height:300px}
+.trip .banner img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.trip .banner .over{position:absolute;left:0;right:0;bottom:0;padding:60px 26px 20px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.68))}
+.trip .banner h2{font-size:clamp(30px,4.5vw,44px)}
+.trip .banner p{margin:0;font-size:17px;opacity:.95}
+.trip .inner{padding:24px 26px 28px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;background:#fffdf8}
+.panel h3{font-size:20px}
+.map{height:340px;border-radius:var(--radius);border:1px solid var(--line);z-index:1}
+.stops{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.stop{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
+.stop img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.stop .b{padding:13px 15px 15px}
+.stop h4{margin:0 0 4px;font-size:17px;font-family:Fraunces,serif}
+.stop .meta{font-size:13.5px;color:var(--muted)}
+.stop .p{font-weight:800;font-size:17px;margin-top:6px}
+.stop .p small{font-weight:600;color:var(--muted);font-size:12.5px}
+.food{display:grid;grid-template-columns:220px 1fr;gap:16px;align-items:start}
+.food img{width:100%;height:100%;object-fit:cover;border-radius:14px;aspect-ratio:4/3}
+.pill{display:inline-block;background:#e7f2f0;color:var(--teal-d);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:700;margin:2px 4px 2px 0}
+.note{font-size:13.5px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);font-size:14px}
+.compare-picker{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+.compare-picker label{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:9px 15px;font-weight:600;cursor:pointer;font-size:14px}
+.compare-picker input{accent-color:var(--teal)}
+#compareOut .cards3{margin-top:6px}
+@media(max-width:820px){.cards3,.grid2,.stops{grid-template-columns:1fr}.photostrip{grid-template-columns:1fr}.food{grid-template-columns:1fr}.bar-row{grid-template-columns:110px 1fr 90px}.trip .inner{padding:18px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="brand" href="#top">Viagens em Família <span>2027</span></a>
+<div class="links"><a class="lang" href="index.html">EN</a><a href="#compare">Comparar</a><a href="#spain">Espanha</a><a href="#florida">Disney, Flórida</a><a href="#rio">Rio</a></div>
+</div></nav>
+
+<header class="hero wrap" id="top">
+<h1>Três viagens. Uma família. Escolha a que combina com você.</h1>
+<p class="lede">Espanha na primavera, Disney na Flórida em maio e uma longa estadia na praia no Rio. Voos, estadias, comida, custos e mapas, tudo em um só lugar. Preços em dólares canadenses, para toda a família.</p>
+<div class="chips">
+<span class="chip">✈ Saída de <b>Montreal</b></span>
+<span class="chip">🏠 Estadias com <b>piscinas privativas</b> na Flórida e no Rio</span>
+<span class="chip">🍽 Comida, transporte e ingressos <b>incluídos</b></span>
+<span class="chip">🗺 <b>Mapas interativos</b> em cada viagem</span>
+</div>
+<div class="photostrip">
+<figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Madrid_-_Sky_Bar_360%C2%BA_%28Hotel_Riu_Plaza_Espa%C3%B1a%29%2C_vistas_19.jpg/960px-Madrid_-_Sky_Bar_360%C2%BA_%28Hotel_Riu_Plaza_Espa%C3%B1a%29%2C_vistas_19.jpg" alt="Horizonte de Madri"><figcaption>Espanha · 13 de abr – 1 de mai</figcaption></figure>
+<figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Cinderella_Castle%2C_Magic_Kingdom_%282026%29_%28square_crop%29.jpg/960px-Cinderella_Castle%2C_Magic_Kingdom_%282026%29_%28square_crop%29.jpg" alt="Castelo da Cinderela na Disney World"><figcaption>Disney, Flórida · 9 – 23 de mai</figcaption></figure>
+<figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Cidade_Maravilhosa.jpg/960px-Cidade_Maravilhosa.jpg" alt="Rio de Janeiro"><figcaption>Rio · 18 de fev – 12 de mar</figcaption></figure>
+</div>
+</header>
+
+<section class="wrap" id="compare">
+<div class="section-head"><h2>Compare de relance</h2><p>Toque em uma viagem para ir ao plano completo.</p></div>
+<div class="cards3">
+<article class="card">
+<img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/SF_maig_2_cropped.jpg/960px-SF_maig_2_cropped.jpg" alt="Sagrada Família, Barcelona">
+<div class="body"><h3>Espanha</h3>
+<div class="price">$13.900 – $15.100 <small>total</small></div>
+<div class="facts">
+<div><b>Datas</b>13 de abr – 1 de mai de 2027</div><div><b>Noites</b>17</div>
+<div><b>Voo</b>Air Transat direto, 7h</div><div><b>Distância</b>5.546 km</div>
+<div><b>Clima</b>Máximas 21–24°C</div><div><b>Por dia</b>Cerca de $820 – $890</div>
+</div>
+<p>Quatro cidades de trem: Madri, Granada, Valência, Barcelona.</p>
+<a class="btn" href="#spain">Ver o plano da Espanha</a></div></article>
+<article class="card">
+<img loading="lazy" src="https://a.mktgcdn.com/p/uJ28dfAJ_HtVhMvjVL4N98n8Wj9LUhbSJTy9Ns-WvA8/2048x1365.jpg" alt="Fogos sobre o Castelo da Cinderela">
+<div class="body"><h3>Disney, Flórida</h3>
+<div class="price">$13.700 – $16.400 <small>Orlando · total</small></div>
+<div class="facts">
+<div><b>Datas</b>9 – 23 de mai de 2027</div><div><b>Noites</b>14</div>
+<div><b>Voo</b>Air Canada direto, 3h 20m</div><div><b>Distância</b>1.999 km</div>
+<div><b>Clima</b>Máxima cerca de 31°C, sea 25–26°C</div><div><b>Por dia</b>Cerca de $870 – $1.170</div>
+</div>
+<p>Dois dias de Disney, dois dias de Universal, mais a opção de uma semana na praia.</p>
+<a class="btn" href="#florida">Ver o plano da Flórida</a></div></article>
+<article class="card">
+<img loading="lazy" src="https://www.passeios.org/wp-content/uploads/2021/06/Praia-de-Camboinhas.jpg" alt="Praia de Camboinhas, Niterói">
+<div class="body"><h3>Rio</h3>
+<div class="price">$9.500 – $10.600 <small>Piratininga · total</small></div>
+<div class="facts">
+<div><b>Datas</b>18 de fev – 12 de mar de 2027</div><div><b>Noites</b>22</div>
+<div><b>Voo</b>Air Transat direto, 10h</div><div><b>Distância</b>8.207 km</div>
+<div><b>Clima</b>Máximas 31–32°C, sea 25°C</div><div><b>Por dia</b>Cerca de $432 – $483</div>
+</div>
+<p>Uma longa estadia na praia em Niterói, comendo fora só nos fins de semana.</p>
+<a class="btn" href="#rio">Ver o plano do Rio</a></div></article>
+</div>
+
+<h3 style="margin-top:28px">Lado a lado</h3>
+<div class="tblwrap"><table>
+<tr><th></th><th>Espanha</th><th>Disney, Flórida</th><th>Rio</th></tr>
+<tr><td><b>Datas</b></td><td>13 de abr – 1 de mai de 2027</td><td>9 – 23 de mai de 2027</td><td>18 de fev – 12 de mar de 2027</td></tr>
+<tr><td><b>Noites</b></td><td>17</td><td>14</td><td>22</td></tr>
+<tr><td><b>Total</b></td><td>$13.900 – $15.100</td><td>$13.700 – $16.400 Orlando · $12.200 – $14.200 beach only</td><td>$9.500 – $10.600 Piratininga · $11.900 – $12.800 Camboinhas</td></tr>
+<tr><td><b>Voo</b></td><td>$3.294 · Air Transat direto · 7h</td><td>$2.742 Basic · $3.267 Standard · Air Canada direto · 3h 20m</td><td>$4.069 · Air Transat direto · 10h</td></tr>
+<tr><td><b>Distância do voo</b></td><td>5.546 km</td><td>1.999 km</td><td>8.207 km</td></tr>
+<tr><td><b>Lugares</b></td><td>Madri, Granada, Valência, Barcelona</td><td>Orlando and Cocoa Beach</td><td>Piratininga or Camboinhas, Niterói</td></tr>
+<tr><td><b>Temperatura</b></td><td>Máximas 21–24°C · Mar 17–18°C</td><td>Máxima cerca de 31°C · Mar 25–26°C</td><td>Máximas 31–32°C · Mar 25°C</td></tr>
+<tr><td><b>Estadias</b></td><td>$6.499 for 4 apartments</td><td>$2.673 Orlando house · $4.638 beach house</td><td>$3.072 Piratininga · $5.592 Camboinhas</td></tr>
+<tr><td><b>Comida</b></td><td>$2.100 – $2.600</td><td>$2.800 – $3.500</td><td>$1.910 – $2.600, weekends out</td></tr>
+<tr><td><b>Deslocamento</b></td><td>Trens, 3 trechos</td><td>Carro alugado</td><td>Uber, um carro maior</td></tr>
+<tr><td><b>Índice de segurança</b></td><td>48–71 (Numbeo)</td><td>51 Orlando</td><td>25 Rio de Janeiro</td></tr>
+</table></div>
+
+<h3 style="margin-top:28px">Custo total, comparado</h3>
+<div class="bars">
+<div class="bar-row"><span>Rio · Piratininga</span><div class="bar"><i style="width:60%"></i></div><span>$9.500 – $10.600</span></div>
+<div class="bar-row"><span>Rio · Camboinhas</span><div class="bar"><i style="width:75%"></i></div><span>$11.900 – $12.800</span></div>
+<div class="bar-row"><span>Espanha</span><div class="bar"><i style="width:88%"></i></div><span>$13.900 – $15.100</span></div>
+<div class="bar-row"><span>Disney, Flórida</span><div class="bar"><i style="width:97%"></i></div><span>$13.700 – $16.400</span></div>
+</div>
+<p class="note">O Rio tem o menor custo por dia. Disney na Flórida em maio é a janela mais barata da Flórida. A Espanha é a viagem mais variada, com quatro cidades e trens em vez de carro.</p>
+
+<h3 style="margin-top:28px">Escolha as viagens para comparar</h3>
+<p class="note">Marque duas ou três viagens para vê-las lado a lado.</p>
+<div class="compare-picker">
+<label><input type="checkbox" class="cmp" value="spain" checked> Espanha</label>
+<label><input type="checkbox" class="cmp" value="florida" checked> Disney, Flórida</label>
+<label><input type="checkbox" class="cmp" value="rio" checked> Rio</label>
+</div>
+<div id="compareOut"></div>
+</section>
+
+<!-- ============ SPAIN ============ -->
+<section class="wrap" id="spain">
+<article class="trip">
+<div class="banner">
+<img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Evening_light_over_Barcelona.jpg/1280px-Evening_light_over_Barcelona.jpg" alt="Barcelona à luz da tarde">
+<div class="over"><h2>Espanha</h2><p>13 de abr – 1 de mai de 2027 · 17 noites · Madri, Granada, Valência, Barcelona</p></div>
+</div>
+<div class="inner">
+<div class="chips">
+<span class="chip">Total <b>$13.900 – $15.100</b></span>
+<span class="chip">Voo <b>$3.294</b></span>
+<span class="chip">Stays <b>$6.499</b></span>
+<span class="chip">Highs <b>21–24°C</b></span>
+<span class="chip">Sea <b>17–18°C</b></span>
+</div>
+
+<div class="grid2">
+<div class="panel">
+<h3>✈ Voo</h3>
+<p><b>Air Transat, direto, 7 horas.</b> Montreal a Madri, 13 de abril, retorno em 1 de maio. Total para a família: <b>$3.294</b>.</p>
+<div class="facts">
+<div><b>Distância</b>5.546 km</div><div><b>Rota</b>Montreal → Madri</div>
+<div><b>Ida</b>ter 13 de abr de 2027</div><div><b>Volta</b>sáb 1 de mai de 2027</div>
+</div>
+<div class="btnrow">
+<a class="btn" href="https://www.google.com/travel/flights?q=Flights%20to%20MAD%20from%20YUL%20on%202027-04-13%20through%202027-05-01" target="_blank" rel="noopener">Ver no Google Flights</a>
+<a class="btn ghost" href="https://www.airtransat.com/en-CA" target="_blank" rel="noopener">Air Transat</a>
+</div>
+</div>
+<div class="panel">
+<h3>🚆 Deslocamento</h3>
+<p>Os trens ligam as quatro cidades, 3 trechos no total. Madri a Granada são 360 km, Granada a Valência são 379 km, Valência a Barcelona são 303 km.</p>
+<p>Granada a Valência é o trecho longo, cerca de 5 horas, então funciona melhor como um dia de viagem lento.</p>
+<p>O dia 1 de maio é sábado, e o Dia do Trabalho é feriado na Espanha.</p>
+</div>
+</div>
+
+<h3 style="margin:24px 0 12px">Mapa do voo</h3>
+<div class="map" id="map-spain"></div>
+<p class="note">Arraste para explorar, role para zoom. A linha mostra o voo de Montreal a Madri e depois a rota de trem por Granada e Valência até Barcelona.</p>
+
+<h3 style="margin:24px 0 12px">Onde ficar</h3>
+<div class="stops">
+<article class="stop">
+<img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/MADRID_051116_MXALX_041.jpg/960px-MADRID_051116_MXALX_041.jpg" alt="Parque do Retiro, Madri">
+<div class="b"><h4>Madri · 14 – 19 de abr · 5 noites</h4>
+<p class="meta">A wonderful corner at the Retiro Park, Ibiza · 2 quartos, 3 camas, 1 banheiro · 4,91 ★ · 731 avaliações · Superhost · Cancelamento grátis antes de 9 de abril</p>
+<p class="p">$2.005 <small>· $401 por noite</small></p>
+<a href="https://www.airbnb.ca/rooms/23210760" target="_blank" rel="noopener">Ver no Airbnb</a></div></article>
+<article class="stop">
+<img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Dawn_Charles_V_Palace_Alhambra_Granada_Andalusia_Spain.jpg/960px-Dawn_Charles_V_Palace_Alhambra_Granada_Andalusia_Spain.jpg" alt="Alhambra, Granada">
+<div class="b"><h4>Granada · 19 – 23 de abr · 4 noites</h4>
+<p class="meta">Garden Suites of the Alhambra, near Plaza Nueva · 2 quartos, 3 camas, 2 banheiros · 4,84 ★ · 240 avaliações · Cancelamento grátis antes de 18 de abril · Segundo andar, sem elevador</p>
+<p class="p">$1.185 <small>· $296 por noite</small></p>
+<a href="https://www.airbnb.ca/rooms/760737268333086233" target="_blank" rel="noopener">Ver no Airbnb</a></div></article>
+<article class="stop">
+<img loading="lazy" src="https://www.spain.info/export/sites/segtur/.content/images/cabeceras-grandes/comunidad-valenciana/ciudad-artes-ciencias-noche-valencia-pexel256150.jpg" alt="Cidade das Artes e das Ciências, Valência">
+<div class="b"><h4>Valência · 23 – 27 de abr · 4 noites</h4>
+<p class="meta">Palleter 2A downtown Gran Via · 3 quartos, 4 camas, 2 banheiros · 4,73 ★ · 276 avaliações · Cancelamento grátis antes de 18 de abril</p>
+<p class="p">$1.315 <small>· $329 por noite</small></p>
+<a href="https://www.airbnb.ca/rooms/694247947914259349" target="_blank" rel="noopener">Ver no Airbnb</a></div></article>
+<article class="stop">
+<img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/SF_maig_2_cropped.jpg/960px-SF_maig_2_cropped.jpg" alt="Sagrada Família, Barcelona">
+<div class="b"><h4>Barcelona · 27 de abr – 1 de mai · 4 noites</h4>
+<p class="meta">Luxury Apartment in the city center, Poble-sec · 3 quartos, 4 camas, 1 banheiro · 4,9 ★ · 1.056 avaliações · Superhost · Cancelamento grátis antes de 22 de abril</p>
+<p class="p">$1.994 <small>· $499 por noite</small></p>
+<p class="meta">A taxa de turismo é paga em dinheiro na chegada, €6,25 ou €9,50 por pessoa por dia. A €9,50, a taxa é €76 para 2 adultos por 4 noites, cerca de $122 CAD. Check in tardio custa €30 depois das 21h e €50 depois da meia-noite.</p>
+<a href="https://www.airbnb.ca/rooms/3144104" target="_blank" rel="noopener">Ver no Airbnb</a></div></article>
+</div>
+
+<h3 style="margin:24px 0 12px">Comida</h3>
+<div class="panel"><div class="food">
+<img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/01_Paella_Valênciana_original.jpg/960px-01_Paella_Valênciana_original.jpg" alt="Paella Valênciana">
+<div><p><b>$2.100 – $2.600</b> para a viagem. Mercados e tapas em Madri e Barcelona, paella em Valência e o bairro da Alhambra em Granada para os jantares.</p>
+<p><span class="pill">Tapas</span><span class="pill">Paella</span><span class="pill">Mercados</span><span class="pill">Churros</span></p>
+<p class="note">Os dias de viagem são com comida de casa ou lanche. Nenhuma refeição de aeroporto está no orçamento.</p></div>
+</div></div>
+
+<h3 style="margin:24px 0 12px">Custos detalhados</h3>
+<div class="tblwrap"><table>
+<tr><th>Item</th><th>Cost</th></tr>
+<tr><td>Voo, Air Transat direto</td><td>$3.294</td></tr>
+<tr><td>Estadias, 4 apartamentos, 17 noites</td><td>$6.499</td></tr>
+<tr><td>Taxa de turismo de Barcelona</td><td>Cerca de $122</td></tr>
+<tr><td>Comida</td><td>$2.100 – $2.600</td></tr>
+<tr><td>Trens e transporte local</td><td>$750 – $1.100</td></tr>
+<tr><td>Atividades</td><td>$700 – $1.000</td></tr>
+<tr><td>Seguro, eSIM e outros</td><td>$400 – $500</td></tr>
+<tr><td><b>Total</b></td><td><b>$13.900 – $15.100</b></td></tr>
+</table></div>
+
+<h3 style="margin:24px 0 12px">Clima</h3>
+<p>Máximas médias de maio: Madri 22,2°C, Granada 24°C, Valência 23,4°C, Barcelona 21,1°C. O mar em Barcelona e Valência é cerca de 17–18°C, então brincar na praia funciona e nadar ainda é frio. Leve uma jaqueta leve para as manhãs em Madri e Granada.</p>
+
+<h3 style="margin:24px 0 12px">🛡 Segurança</h3>
+<p><b>Índice de Segurança (Numbeo, 0–100, quanto maior, mais seguro), 2026:</b> Madri 71, Granada 63, Valência 62, Barcelona 48. Barcelona tem nota menor principalmente por causa dos batedores de carteira nas áreas turísticas. O índice é baseado em percepções de usuários, não em estatísticas oficiais de crime.</p>
+<p><b>Recomendação de viagem do Canadá:</b> Espanha, tenha um alto grau de cautela, principalmente por pequenos furtos e terrorismo.</p>
+<ul>
+<li>Batedores de carteira atuam nos lugares movimentados de Barcelona (La Rambla, Sagrada Família, metrô), Madri (Sol, Gran Vía) e nos trens. Mantenha bolsas na frente, celular no bolso da frente e nada de valor no bolso de trás.</li>
+<li>Use o cofre do hotel ou do apartamento para passaportes e cartões extras. Leve uma cópia do passaporte em vez do original quando sair.</li>
+<li>Trens e metrôs são seguros. À noite, fique nas ruas principais bem iluminadas e volte de táxi ou Uber para o apartamento.</li>
+<li>Número de emergência: <b>112</b>.</li>
+</ul>
+<p class="note">Fontes: <a href="https://www.numbeo.com/crime/rankings.jsp?title=2026-mid&displayColumn=1">Numbeo Safety Index 2026</a> · <a href="https://travel.gc.ca/travelling/advisories">Avisos de viagem do Governo do Canadá</a></p>
+</div>
+</article>
+</section>
+
+<!-- ============ DISNEY, FLORIDA ============ -->
+<section class="wrap" id="florida">
+<article class="trip">
+<div class="banner">
+<img loading="lazy" src="https://a.mktgcdn.com/p/uJ28dfAJ_HtVhMvjVL4N98n8Wj9LUhbSJTy9Ns-WvA8/2048x1365.jpg" alt="Fogos sobre o Castelo da Cinderela">
+<div class="over"><h2>Disney, Flórida</h2><p>9 – 23 de mai de 2027 · 14 noites · Orlando e Cocoa Beach</p></div>
+</div>
+<div class="inner">
+<div class="chips">
+<span class="chip">Total Orlando <b>$13.700 – $16.400</b></span>
+<span class="chip">Só praia <b>$12.200 – $14.200</b></span>
+<span class="chip">Voo <b>$2.742 Basic</b></span>
+<span class="chip">High <b>about 31°C</b></span>
+<span class="chip">Sea <b>25–26°C</b></span>
+</div>
+
+<div class="grid2">
+<div class="panel">
+<h3>✈ Voo</h3>
+<p><b>Air Canada, direto nos dois trechos.</b> Ida dom 9 de maio, 19h25 – 22h46, AC1640, 3h 21m. Volta dom 23 de maio, 20h50 – 00h06, AC1641, 3h 16m. Total para a família: <b>$2.741,85 Basic</b>, ou <b>$3.266,85 Standard</b> com bagagem de mão.</p>
+<div class="facts">
+<div><b>Distância</b>1.999 km</div><div><b>Rota</b>Montreal → Orlando</div>
+<div><b>Basic</b>Sem bagagem de mão, sem alterações</div><div><b>Standard</b>Bagagem de mão, alterações permitidas</div>
+</div>
+<div class="btnrow">
+<a class="btn" href="https://www.google.com/travel/flights?q=Flights%20to%20MCO%20from%20YUL%20on%202027-05-09%20through%202027-05-23" target="_blank" rel="noopener">Ver no Google Flights</a>
+<a class="btn ghost" href="https://www.aircanada.com/" target="_blank" rel="noopener">Air Canada</a>
+</div>
+</div>
+<div class="panel">
+<h3>🎟 Parques</h3>
+<p><b>2 dias de Disney e 2 dias de Universal, cerca de $4.000 – $4.600.</b></p>
+<p>O ingresso Disney de 4 dias para adulto em maio é $668 – $716, com o início mais barato de 10 a 20 de maio a $668. O Universal de 2 dias Park to Park, sem Epic Universe, é $291,75 adulto e $282 criança, $1.429,50 USD antes dos impostos, cerca de $2.130 CAD com impostos.</p>
+<p>Março é spring break e Páscoa, então é a parte mais cara de março a maio. O período de 9 a 23 de maio é a janela mais barata, e 16 a 30 de maio tem o mesmo preço de voo.</p>
+</div>
+</div>
+
+<h3 style="margin:24px 0 12px">Mapa do voo</h3>
+<div class="map" id="map-florida"></div>
+<p class="note">Arraste para explorar, role para zoom. A linha mostra o voo de Montreal a Orlando. Cocoa Beach fica 79 km a leste de Orlando, cerca de 45 minutos a 1 hora de carro.</p>
+
+<h3 style="margin:24px 0 12px">Onde ficar</h3>
+<div class="stops">
+<article class="stop">
+<img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Cinderella_Castle%2C_Magic_Kingdom_%282026%29_%28square_crop%29.jpg/960px-Cinderella_Castle%2C_Magic_Kingdom_%282026%29_%28square_crop%29.jpg" alt="Castelo da Cinderela, Magic Kingdom">
+<div class="b"><h4>Orlando · Kissimmee · 14 noites</h4>
+<p class="meta">Cheerful 4-Bedroom Home with Pool · 4 quartos, 3 banheiros, para 8 pessoas · Piscina privativa · Cerca de 15 minutos da Disney, 25 minutos da Universal · 4,78 ★ · 109 avaliações · Superhost · Cancelamento grátis antes de 9 de abril</p>
+<p class="p">$2.673 <small>· $186 por noite</small></p>
+<p class="meta">O aquecimento da piscina custa $25 por dia extra. A banheira de hidromassagem não funciona.</p>
+<a href="https://www.airbnb.ca/rooms/679126037822117025" target="_blank" rel="noopener">Ver no Airbnb</a></div></article>
+<article class="stop">
+<img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Cocoa_Beach_FL.jpg/960px-Cocoa_Beach_FL.jpg" alt="Cocoa Beach, Flórida">
+<div class="b"><h4>Cocoa Beach · 14 noites</h4>
+<p class="meta">Waterfront Oasis: Pool plus Dolphins plus Walk to Beach · 3 quartos, 2 banheiros, para 8 pessoas · Piscina privativa com tela · 0,4 milhas, cerca de 8 minutos a pé até a praia · 5 bicicletas, brinquedos de praia · 4,89 ★ · 94 avaliações · Cancelamento grátis antes de 9 de abril</p>
+<p class="p">$4.638 <small>· $327 por noite</small></p>
+<p class="meta">O aquecimento da piscina é normalmente de novembro a março, então não está incluído em maio.</p>
+<a href="https://www.airbnb.ca/rooms/34112808" target="_blank" rel="noopener">Ver no Airbnb</a></div></article>
+</div>
+<p class="note" style="margin-top:12px">Uma estadia dividida, 1 semana em Orlando mais 1 semana em Cocoa Beach, é cerca de $14.700 – $17.400 no total. O Kennedy Space Center fica perto de Cocoa Beach, um bom passeio entre os dias de praia.</p>
+
+<h3 style="margin:24px 0 12px">Comida e deslocamento</h3>
+<div class="grid2">
+<div class="panel"><h3>🍽 Comida</h3>
+<p><b>$2.800 – $3.500</b> para a viagem. A casa de Orlando tem cozinha completa e máquina de lavar e secar, e a casa de Cocoa Beach também tem cozinha completa, então cozinhar na casa mantém os custos baixos entre os dias de parque.</p>
+<p class="note">Os dias de viagem são com comida de casa ou lanche. Nenhuma refeição de aeroporto está no orçamento.</p></div>
+<div class="panel"><h3>🚗 Deslocamento</h3>
+<p><b>Carro alugado, gasolina, pedágios e estacionamento: $1.100 – $1.500.</b> Um carro é necessário na Flórida, diferente da Espanha. Orlando a Cocoa Beach são 79 km, e a casa na praia fica a 8 minutos a pé da areia.</p></div>
+</div>
+
+<h3 style="margin:24px 0 12px">Custos detalhados · Opção Orlando</h3>
+<div class="tblwrap"><table>
+<tr><th>Item</th><th>Cost</th></tr>
+<tr><td>Voo, Air Canada direto</td><td>$2.742 Basic · $3.267 Standard</td></tr>
+<tr><td>Casa, Kissimmee, 14 noites</td><td>$2.673</td></tr>
+<tr><td>Ingressos, 2 dias de Disney e 2 dias de Universal</td><td>$4.000 – $4.600</td></tr>
+<tr><td>Comida</td><td>$2.800 – $3.500</td></tr>
+<tr><td>Carro alugado, gasolina, pedágios e estacionamento</td><td>$1.100 – $1.500</td></tr>
+<tr><td>Outros</td><td>$400 – $500</td></tr>
+<tr><td><b>Total, só Orlando</b></td><td><b>$13.700 – $16.400</b></td></tr>
+<tr><td><b>Total, só praia</b></td><td><b>$12.200 – $14.200</b></td></tr>
+</table></div>
+
+<h3 style="margin:24px 0 12px">Clima</h3>
+<p>Orlando tem média de 88,4°F à tarde em maio, cerca de 31°C, com 5,7 dias de chuva. O mar na Space Coast tem média de 79,5°F no pico do dia, cerca de 26°C, e o mar de Cocoa Beach é cerca de 25°C em maio. Nadar é agradável, com chuvas de tarde começando a aparecer.</p>
+
+<h3 style="margin:24px 0 12px">🛡 Segurança</h3>
+<p><b>Índice de Segurança (Numbeo, 0–100, quanto maior, mais seguro), 2026:</b> Orlando 51. Cocoa Beach não tem índice próprio, é uma cidade praiana pequena.</p>
+<p><b>Recomendação de viagem do Canadá:</b> Estados Unidos, tome as precauções normais de segurança.</p>
+<ul>
+<li>Tranque o carro alugado e não deixe nada visível dentro dele. Os parques e as áreas de resorts são patrulhados e seguros.</li>
+<li>Na praia, nade perto dos salva-vidas e fique atento às correntes de retorno. Use protetor solar e saia da água quando houver tempestade à tarde.</li>
+<li>Não nade em lagos e lagoas, há jacarés na Flórida. Mantenha as crianças longe da beira da água ao entardecer.</li>
+<li>Número de emergência: <b>911</b>.</li>
+</ul>
+<p class="note">Fontes: <a href="https://www.numbeo.com/crime/rankings.jsp?title=2026-mid&displayColumn=1">Numbeo Safety Index 2026</a> · <a href="https://travel.gc.ca/travelling/advisories">Avisos de viagem do Governo do Canadá</a></p>
+</div>
+</article>
+</section>
+
+<!-- ============ RIO ============ -->
+<section class="wrap" id="rio">
+<article class="trip">
+<div class="banner">
+<img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Cidade_Maravilhosa.jpg/1280px-Cidade_Maravilhosa.jpg" alt="Rio de Janeiro">
+<div class="over"><h2>Rio</h2><p>18 de fev – 12 de mar de 2027 · 22 noites · Piratininga ou Camboinhas, Niterói</p></div>
+</div>
+<div class="inner">
+<div class="chips">
+<span class="chip">Piratininga total <b>$9.500 – $10.600</b></span>
+<span class="chip">Camboinhas total <b>$11.900 – $12.800</b></span>
+<span class="chip">Voo <b>$4.069</b></span>
+<span class="chip">Highs <b>31–32°C</b></span>
+<span class="chip">Sea <b>25°C</b></span>
+</div>
+
+<div class="grid2">
+<div class="panel">
+<h3>✈ Voo</h3>
+<p><b>Air Transat, direto, 10 horas.</b> Montreal ao Rio de Janeiro, Galeão, 18 de fevereiro, retorno em 12 de março. Total para a família: <b>$4.069</b>.</p>
+<div class="facts">
+<div><b>Distância</b>8.207 km</div><div><b>Rota</b>Montreal → Rio (GIG)</div>
+<div><b>Ida</b>qui 18 de fev de 2027</div><div><b>Volta</b>sex 12 de mar de 2027</div>
+</div>
+<div class="btnrow">
+<a class="btn" href="https://www.google.com/travel/flights?q=Flights%20to%20GIG%20from%20YUL%20on%202027-02-18%20through%202027-03-12" target="_blank" rel="noopener">Ver no Google Flights</a>
+<a class="btn ghost" href="https://www.airtransat.com/en-CA" target="_blank" rel="noopener">Air Transat</a>
+</div>
+</div>
+<div class="panel">
+<h3>🚕 Deslocamento</h3>
+<p>O Uber do aeroporto do Galeão tem média de R$102 até o centro de Niterói, cerca de 44 minutos. Camboinhas e Piratininga ficam mais a leste, então espere <b>R$130 – R$180 por trecho</b>.</p>
+<p>Um carro maior do Uber cabe toda a família, com bagagem, então o trajeto do aeroporto é <b>um carro, cerca de $65 – $90 CAD ida e volta</b>. Peça a opção de carro maior no aplicativo.</p>
+</div>
+</div>
+
+<h3 style="margin:24px 0 12px">Mapa do voo</h3>
+<div class="map" id="map-rio"></div>
+<p class="note">Arraste para explorar, role para zoom. A linha mostra o voo de Montreal ao Rio, 8.207 km. Niterói fica do outro lado da Baía de Guanabara, cerca de 11 km do aeroporto ao centro da cidade.</p>
+
+<h3 style="margin:24px 0 12px">Onde ficar</h3>
+<div class="stops">
+<article class="stop">
+<img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Museu_de_Arte_Contempor%C3%A2nea_by_Diego_Baravelli.jpg/960px-Museu_de_Arte_Contempor%C3%A2nea_by_Diego_Baravelli.jpg" alt="Museu de Arte Contemporânea, Niterói">
+<div class="b"><h4>Piratininga · 22 noites</h4>
+<p class="meta">House with Pool in Piratininga, 1 block to the beach · 3 quartos, 2 banheiros, para 10 pessoas · Piscina privativa com cascata, churrasco coberto · 4,76 ★ · 25 avaliações · Guest Favourite · Superhost</p>
+<p class="p">$3.072 <small>· $155 por noite</small></p>
+<p class="meta">Luz e água são extras, por medidor, R$25 – R$50 por dia, cerca de $140 – $280 por 22 noites. A praia fica a cerca de 500 m, 6 minutos a pé. Dois quartos têm ar condicionado, o terceiro tem só ventilador de teto. Cancelamento: reembolso total em até 24 horas após a reserva, 50% antes de 11 de fevereiro às 14h.</p>
+<a href="https://www.airbnb.ca/rooms/920601393814275648" target="_blank" rel="noopener">Ver no Airbnb</a></div></article>
+<article class="stop">
+<img loading="lazy" src="https://www.passeios.org/wp-content/uploads/2021/06/Praia-de-Camboinhas.jpg" alt="Praia de Camboinhas, Niterói">
+<div class="b"><h4>Camboinhas · 22 noites</h4>
+<p class="meta">Live Well on the Beach, Camboinhas · 3 quartos, 3,5 banheiros, para 8 pessoas · Piscina privativa com cascata, quintal com cerca, churrasco · 4,82 ★ · 38 avaliações · Superhost</p>
+<p class="p">$5.592 <small>· $302 por noite</small></p>
+<p class="meta">Cerca de 200 m, 2 – 3 minutos a pé até a praia de Camboinhas. Nenhum custo separado de luz ou água. Cancelamento: reembolso total antes de 17 de fevereiro às 14h, parcial antes de 18 de fevereiro às 14h.</p>
+<a href="https://www.airbnb.ca/rooms/833119033503581087" target="_blank" rel="noopener">Ver no Airbnb</a></div></article>
+</div>
+<p class="note" style="margin-top:12px">Piratininga economiza cerca de $2.400 em relação a Camboinhas. Camboinhas é a caminhada mais curta até a praia, 200 m contra cerca de 500 m, com 3,5 banheiros contra 2.</p>
+
+<h3 style="margin:24px 0 12px">Comida</h3>
+<div class="panel"><div class="food">
+<img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Feijoada_%C3%A0_transmontada.jpg/960px-Feijoada_%C3%A0_transmontada.jpg" alt="Feijoada">
+<div><p><b>$1.910 – $2.600</b> para a viagem, comendo fora só nos fins de semana.</p>
+<p>Cozinhando em 16 dias de semana, $80 – $110 por dia: $1.280 – $1.760. Comendo fora em 6 dias de fim de semana, 20 – 21 de fevereiro, 27 – 28 de fevereiro e 6 – 7 de março, $105 – $140 por dia: $630 – $840.</p>
+<p><span class="pill">Feijoada</span><span class="pill">Quiosques de praia</span><span class="pill">Açaí</span><span class="pill">Pão de queijo</span></p>
+<p class="note">Os dias de viagem são com comida de casa ou lanche. Nenhuma refeição de aeroporto está no orçamento.</p></div>
+</div></div>
+
+<h3 style="margin:24px 0 12px">Custos detalhados</h3>
+<div class="tblwrap"><table>
+<tr><th>Item</th><th>Piratininga</th><th>Camboinhas</th></tr>
+<tr><td>Voo, Air Transat direto</td><td>$4.069</td><td>$4.069</td></tr>
+<tr><td>Casa, 22 noites</td><td>$3.072</td><td>$5.592</td></tr>
+<tr><td>Luz e água, por medidor</td><td>$140 – $280</td><td>Incluído</td></tr>
+<tr><td>Comida, só fins de semana fora</td><td>$1.910 – $2.600</td><td>$1.910 – $2.600</td></tr>
+<tr><td>Uber, aeroporto ida e volta</td><td>$65 – $90</td><td>$65 – $90</td></tr>
+<tr><td>Uber local, atividades e outros</td><td>$300 – $500</td><td>$300 – $500</td></tr>
+<tr><td><b>Total</b></td><td><b>$9.500 – $10.600</b></td><td><b>$11.900 – $12.800</b></td></tr>
+</table></div>
+
+<h3 style="margin:24px 0 12px">Clima</h3>
+<p>Fevereiro é o mês mais quente, com máximas médias de 32°C. A máxima média de março é 31°C. O mar é cerca de 25°C em fevereiro e março, morno para nadar. Fevereiro é mês de Carnaval, e 18 de fevereiro é depois do Carnaval.</p>
+
+<h3 style="margin:24px 0 12px">🛡 Segurança</h3>
+<p><b>Índice de Segurança (Numbeo, 0–100, quanto maior, mais seguro), 2026:</b> Rio de Janeiro 25, um dos mais baixos do mundo no ranking. Niterói não tem índice próprio, é uma cidade mais tranquila e residencial que a cidade do Rio.</p>
+<p><b>Recomendação de viagem do Canadá:</b> Brasil, tenha um alto grau de cautela, com avisos regionais.</p>
+<ul>
+<li>Fique nas áreas residenciais de Camboinhas e Piratininga. Não entre em favelas.</li>
+<li>Não ande sozinho à noite nem em trechos vazios da praia. Use o carro maior do Uber em vez de andar a pé à noite.</li>
+<li>Sem joias chamativas, celular fora de vista. Leve para a praia só o necessário.</li>
+<li>Números de emergência: polícia <b>190</b>, ambulância <b>192</b>.</li>
+</ul>
+<p class="note">Fontes: <a href="https://www.numbeo.com/crime/rankings.jsp?title=2026-mid&displayColumn=1">Numbeo Safety Index 2026</a> · <a href="https://travel.gc.ca/travelling/advisories">Avisos de viagem do Governo do Canadá</a></p>
+</div>
+</article>
+</section>
+
+<footer><div class="wrap">
+<p><b>Viagens em Família 2027.</b> Preços em dólares canadenses, para toda a família. Os links de voos e estadias levam a preços ao vivo.</p>
+<p>Fotos: Wikimedia Commons, Spain.info, Passeios.org. Mapas: colaboradores do OpenStreetMap, Leaflet.</p>
+</div></footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const YUL=[45.4706,-73.7408];
+function arc(a,b,bend){
+  const pts=[];const n=60;
+  for(let i=0;i<=n;i++){const t=i/n;
+    const lat=a[0]+(b[0]-a[0])*t;
+    const lng=a[1]+(b[1]-a[1])*t;
+    const lift=Math.sin(Math.PI*t)*bend;
+    pts.push([lat+lift,lng]);}
+  return pts;}
+function baseMap(id,center,zoom){
+  const m=L.map(id,{scrollWheelZoom:false}).setView(center,zoom);
+  m.on('click',()=>m.scrollWheelZoom.enable());
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:12,attribution:'&copy; OpenStreetMap contributors'}).addTo(m);
+  return m;}
+function marker(m,ll,text){L.marker(ll).addTo(m).bindPopup(text);}
+function flightLine(m,a,b,label,bend){
+  L.polyline(arc(a,b,bend||6),{color:'#0f766e',weight:3,dashArray:'7 6'}).addTo(m)
+    .bindPopup(label);
+  const mid=arc(a,b,bend||6)[30];
+  L.marker(mid,{icon:L.divIcon({className:'',html:'<div style="background:#0f766e;color:#fff;font:700 12px Inter,sans-serif;padding:3px 8px;border-radius:999px;white-space:nowrap">'+label+'</div>',iconSize:null})}).addTo(m);}
+
+/* Spain */
+(function(){
+  const m=baseMap('map-spain',[47, -20],3);
+  marker(m,YUL,'<b>Montreal (YUL)</b><br>Saída');
+  marker(m,[40.4168,-3.7038],'<b>Madri</b><br>14 – 19 de abr · 5 noites');
+  marker(m,[37.1775,-3.5986],'<b>Granada</b><br>19 – 23 de abr · 4 noites');
+  marker(m,[39.4699,-0.3763],'<b>Valência</b><br>23 – 27 de abr · 4 noites');
+  marker(m,[41.3874,2.1686],'<b>Barcelona</b><br>27 de abr – 1 de mai · 4 noites');
+  flightLine(m,YUL,[40.4168,-3.7038],'Montreal → Madri · 7h · 5.546 km',7);
+  L.polyline([[40.4168,-3.7038],[37.1775,-3.5986],[39.4699,-0.3763],[41.3874,2.1686]],{color:'#e07856',weight:3}).addTo(m).bindPopup('Rota de trem · 1.042 km no total');
+  m.fitBounds([[45.4706,-73.7408],[41.3874,2.1686],[37.1775,-3.5986]],{padding:[30,30]});
+})();
+/* Flórida */
+(function(){
+  const m=baseMap('map-florida',[36,-62],3);
+  marker(m,YUL,'<b>Montreal (YUL)</b><br>Saída');
+  marker(m,[28.5383,-81.3792],'<b>Orlando</b><br>9 – 23 de mai · Disney e Universal');
+  marker(m,[28.32,-80.608],'<b>Cocoa Beach</b><br>79 km a leste · casa na praia');
+  flightLine(m,YUL,[28.5383,-81.3792],'Montreal → Orlando · 3h 20m · 1.999 km',4);
+  L.polyline([[28.5383,-81.3792],[28.32,-80.608]],{color:'#e07856',weight:3}).addTo(m).bindPopup('Orlando → Cocoa Beach · 79 km');
+  m.fitBounds([[45.4706,-73.7408],[28.32,-80.608]],{padding:[30,30]});
+})();
+/* Rio */
+(function(){
+  const m=baseMap('map-rio',[10,-55],3);
+  marker(m,YUL,'<b>Montreal (YUL)</b><br>Saída');
+  marker(m,[-22.8089,-43.2506],'<b>Rio Galeão (GIG)</b><br>Aeroporto de chegada');
+  marker(m,[-22.9483,-43.0672],'<b>Piratininga</b><br>Casa com piscina · 1 quarteirão da praia');
+  marker(m,[-22.9647,-43.0817],'<b>Camboinhas</b><br>Live Well on the Beach · 200 m da praia');
+  flightLine(m,YUL,[-22.8089,-43.2506],'Montreal → Rio · 10h · 8.207 km',-8);
+  m.fitBounds([[45.4706,-73.7408],[-22.9647,-43.0817]],{padding:[30,30]});
+})();
+
+/* Compare picker */
+const TRIPS={
+spain:{name:'Espanha',img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/SF_maig_2_cropped.jpg/960px-SF_maig_2_cropped.jpg',price:'$13.900 – $15.100',dates:'13 de abr – 1 de mai de 2027',nights:'17 noites',flight:'Air Transat direto, 7h · 5.546 km',temp:'Máximas 21–24°C · Mar 17–18°C',link:'#spain'},
+florida:{name:'Disney, Flórida',img:'https://a.mktgcdn.com/p/uJ28dfAJ_HtVhMvjVL4N98n8Wj9LUhbSJTy9Ns-WvA8/2048x1365.jpg',price:'$13.700 – $16.400',dates:'9 – 23 de mai de 2027',nights:'14 noites',flight:'Air Canada direto, 3h 20m · 1.999 km',temp:'Máxima cerca de 31°C · Mar 25–26°C',link:'#florida'},
+rio:{name:'Rio',img:'https://www.passeios.org/wp-content/uploads/2021/06/Praia-de-Camboinhas.jpg',price:'$9.500 – $10.600',dates:'18 de fev – 12 de mar de 2027',nights:'22 noites',flight:'Air Transat direto, 10h · 8.207 km',temp:'Máximas 31–32°C · Mar 25°C',link:'#rio'}};
+function renderCompare(){
+  const sel=[...document.querySelectorAll('.cmp:checked')].map(c=>c.value);
+  const out=document.getElementById('compareOut');
+  if(!sel.length){out.innerHTML='<p class="note">Marque pelo menos uma viagem acima.</p>';return;}
+  out.innerHTML='<div class="cards3">'+sel.map(k=>{const t=TRIPS[k];return `<article class="card"><img loading="lazy" src="${t.img}" alt="${t.name}"><div class="body"><h3>${t.name}</h3><div class="price">${t.price} <small>total</small></div><div class="facts"><div><b>Datas</b>${t.dates}</div><div><b>Noites</b>${t.nights}</div><div><b>Voo</b>${t.flight}</div><div><b>Clima</b>${t.temp}</div></div><a class="btn" href="${t.link}">Ver o plano</a></div></article>`;}).join('')+'</div>';}
+document.querySelectorAll('.cmp').forEach(c=>c.addEventListener('change',renderCompare));
+renderCompare();
+</script>
+</body>
+</html>
