@@ -64,8 +64,8 @@ footer{padding:20px 16px 40px;color:#5b655e}
 <header>
 <div class="wrap" style="padding:0">
 <h1>Chalé de Natal 2026</h1>
-<p>23 a 27 de dezembro de 2026. 4 adultos e 5 crianças com menos de 7 anos, sendo 2 bebês.</p>
-<p>Entrada: quarta, 23 de dezembro, depois das 15h. Saída: domingo, 27 de dezembro, antes das 11h. <button class="small ghost" onclick="sair()" style="margin-left:8px">Sair</button> <button class="small ghost" onclick="atualizarDoServidor(true)">Atualizar dados</button></p>
+<p>23 a 27 de dezembro de 2026.</p>
+<p><button class="small ghost" onclick="sair()" style="margin-left:8px">Sair</button> <button class="small ghost" onclick="atualizarDoServidor(true)">Atualizar dados</button></p>
 <p id="syncStatus" style="font-size:14px">Dados compartilhados. Entrando no servidor.</p>
 </div>
 </header>
@@ -224,7 +224,7 @@ if(!r.ok){throw new Error("falha "+r.status)}
 return r.json();
 }).then(function(d){
 ultimoServidor=d.atualizadoEm||estado.atualizadoEm;
-mostrarSync("Salvo no servidor. Todo mundo vê a mesma versão.");
+mostrarSync("Salvo no servidor.");
 }).catch(function(){
 mostrarSync("Sem conexão com o servidor. Salvo só neste aparelho por enquanto.");
 }).finally(function(){
@@ -279,7 +279,7 @@ document.getElementById("gate").classList.add("hidden");document.getElementById(
 try{sessionStorage.setItem("chale-ok","1");sessionStorage.setItem("chale-senha",v)}catch(e){}
 render();
 carregarDoServidor(false).then(function(ok){
-if(ok){render();mostrarSync("Dados do servidor carregados. Todo mundo vê a mesma versão.")}
+if(ok){render();mostrarSync("Dados do servidor carregados.")}
 else{salvarNoServidor()}
 });
 }).catch(function(){
