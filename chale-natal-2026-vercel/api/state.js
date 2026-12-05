@@ -1,9 +1,10 @@
 import { put, list } from "@vercel/blob";
 
 var CAMINHO = "chale-natal-2026/state.json";
-var SENHA = process.env.CHALE_SENHA || "123deoliveira4";
+var SENHA = process.env.CHALE_SENHA || "";
 
 function autorizado(req) {
+  if (!SENHA) { return false; }
   var senha = req.headers["x-senha"] || req.headers["X-Senha"] || "";
   return senha === SENHA;
 }

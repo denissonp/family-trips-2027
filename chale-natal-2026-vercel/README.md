@@ -32,7 +32,9 @@ no topo.
 3. Variável de ambiente `BLOB_READ_WRITE_TOKEN`, com o token de leitura e
    escrita da loja Blob, para Production.
 4. Variável de ambiente `CHALE_SENHA`, com a senha de entrada do site.
-   Sem ela, a API usa a senha que já está no arquivo original.
+   Sem ela, a API recusa tudo. Não há mais senha escrita no código, a
+   página confere a senha no servidor, em `/api/auth`, e a API confere
+   a mesma senha em cada leitura e gravação.
 5. Deploy em Production e teste: entrar com a senha, marcar um item como
    comprado e lançar um custo, recarregar a página e confirmar que a
    mudança continua lá, depois abrir em outro navegador e confirmar que

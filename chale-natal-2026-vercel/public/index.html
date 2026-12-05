@@ -57,7 +57,6 @@ footer{padding:20px 16px 40px;color:#5b655e}
 <div class="row"><input id="pw" type="password" placeholder="Digite a senha" autocomplete="off"><button type="button" class="ghost small" id="btnSenha" onclick="toggleSenha()" aria-label="Mostrar senha">Mostrar</button></div>
 <p id="pwErr" class="warn hidden">Senha incorreta. Tente de novo.</p>
 <p><button onclick="entrar()" style="width:100%">Entrar</button></p>
-<p class="muted" style="font-size:14px">Só quem tem a senha vê o cardápio, a lista de compras e as contas. É uma barreira simples para a família, não é proteção real contra quem abrir o código da página.</p>
 </div>
 </div>
 
@@ -112,7 +111,6 @@ footer{padding:20px 16px 40px;color:#5b655e}
 </div>
 
 <script>
-var SENHA="123deoliveira4";
 var CHAVE="chale-natal-2026-v1";
 
 var PRATOS={
@@ -274,7 +272,8 @@ function fmtQtd(v){return (Math.round(v*100)/100).toString().replace(".",",")}
 
 function entrar(){
 var v=document.getElementById("pw").value;
-if(v===SENHA){
+fetch("/api/auth",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({senha:v})}).then(function(r){
+if(!r.ok){throw new Error("senha")}
 senhaSessao=v;
 document.getElementById("gate").classList.add("hidden");document.getElementById("app").classList.remove("hidden");
 try{sessionStorage.setItem("chale-ok","1");sessionStorage.setItem("chale-senha",v)}catch(e){}
@@ -283,8 +282,9 @@ carregarDoServidor(false).then(function(ok){
 if(ok){render();mostrarSync("Dados do servidor carregados. Todo mundo vê a mesma versão.")}
 else{salvarNoServidor()}
 });
-}
-else{document.getElementById("pwErr").classList.remove("hidden")}
+}).catch(function(){
+document.getElementById("pwErr").classList.remove("hidden");
+});
 }
 function sair(){senhaSessao="";try{sessionStorage.removeItem("chale-ok");sessionStorage.removeItem("chale-senha")}catch(e){}document.getElementById("app").classList.add("hidden");document.getElementById("gate").classList.remove("hidden");document.getElementById("pw").value=""}
 document.addEventListener("keydown",function(e){if(e.key==="Escape")fechar()});
