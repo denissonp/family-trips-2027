@@ -17,9 +17,14 @@ button{border:0;border-radius:10px;padding:10px 14px;font-size:16px;cursor:point
 button.ghost{background:#fff;color:#14532d;border:1px solid #14532d}
 button.small{padding:6px 10px;font-size:14px}
 button.danger{background:#991b1b}
+input[type="checkbox"]{accent-color:#14532d}
+:focus-visible{outline:3px solid #14532d;outline-offset:2px}
 input,select,textarea{font-size:16px;padding:9px;border:1px solid #b8b0a0;border-radius:9px;width:100%;box-sizing:border-box}
 label{font-weight:700;display:block;margin:10px 0 4px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;position:sticky;top:0;background:#fdf8ef;padding:10px 0;z-index:10}
+.tabs{display:flex;gap:8px;flex-wrap:nowrap;margin:14px 0;overflow-x:auto;background:#fdf8ef;padding:10px 0}
+.tabs button{flex-shrink:0}
+#barraTopo{position:sticky;top:0;z-index:10;background:#fdf8ef;padding-bottom:6px}
+#syncStatus{font-size:13px;margin:4px 0 0;color:#5b655e}
 .scroll{overflow-x:auto}
 tr.comprado td{opacity:.6}
 tr.comprado td:first-child{text-decoration:line-through}
@@ -27,7 +32,7 @@ tr.comprado td:first-child{text-decoration:line-through}
 .tabs button.on{background:#14532d;color:#fff}
 .day{border-top:3px solid #14532d}
 .meal{margin:12px 0;padding:12px;background:#f8f3e6;border-radius:10px}
-.dish{display:inline-block;background:#fff;border:1px solid #14532d;color:#14532d;border-radius:999px;padding:8px 12px;margin:4px;cursor:pointer;font-size:15px}
+.dish{display:inline-block;background:#fff;border:1px solid #14532d;color:#14532d;border-radius:999px;padding:10px 14px;margin:4px;cursor:pointer;font-size:15px}
 .dish small{color:#666}
 .pill{display:inline-block;background:#dcfce7;border-radius:999px;padding:3px 9px;font-size:13px;margin:2px}
 table{width:100%;border-collapse:collapse}
@@ -36,7 +41,17 @@ th{background:#f1ead8}
 .num{font-variant-numeric:tabular-nums}
 .big{font-size:26px;font-weight:800}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:700px){.grid{grid-template-columns:1fr}header h1{font-size:24px}}
+@media(max-width:700px){.grid{grid-template-columns:1fr}header h1{font-size:24px}
+button.small{padding:10px 14px}
+.modal .row input,.modal .row select{min-width:0}
+.tabela-compras tr:first-child{display:none}
+.tabela-compras tr{display:flex;flex-wrap:wrap;align-items:center;border-bottom:1px solid #eee}
+.tabela-compras td{display:block;border:0;padding:4px 6px}
+.tabela-compras td.col-item{flex:1 1 100%;padding-bottom:0}
+.tabela-compras td.col-custo input{width:96px}
+.tabela-compras td.col-pagador select{width:auto;max-width:150px}
+.check-grande{display:inline-block;padding:10px;cursor:pointer}
+}
 .modalBack{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-start;justify-content:center;padding:20px;z-index:20}
 .modal{background:#fff;border-radius:14px;max-width:680px;width:100%;padding:18px;max-height:90vh;overflow:auto}
 .hidden{display:none}
@@ -70,21 +85,23 @@ footer{padding:20px 16px 40px;color:#5b655e}
 </header>
 <div class="wrap">
 
-<div class="card">
-<h2 style="margin-top:0">O que já tem no chalé, não precisa comprar</h2>
+<details class="card">
+<summary style="cursor:pointer"><h2 style="margin-top:0;display:inline">O que já tem no chalé, não precisa comprar</h2></summary>
 <p>Cozinha completa: geladeira, freezer, micro-ondas, fogão elétrico, forno de aço inox, lava-louças, cafeteira Keurig, torradeira, panelas e frigideiras, óleo, sal e pimenta, pratos, tigelas, copos, talheres, taças de vinho e mesa de jantar.</p>
 <p>Lá fora: churrasqueira a gás, cozinha externa, área externa para comer, fogueira e utensílios de churrasco. O churrasco do dia 25 usa a churrasqueira a gás do chalé, sem carvão.</p>
 <p>Também tem: máquina de lavar e secadora, roupa de cama, banheira, secador de cabelo, louça infantil, jogos de tabuleiro, parquinho, lareira interna, Wi-Fi, TV, estacionamento grátis e banheira de hidromassagem para até 6 pessoas.</p>
 <p class="muted">Leve toalhas, papel higiênico e produtos de higiene para garantir, mesmo com roupa de cama incluída.</p>
 <p>Regras da casa: sem fumar, sem animais, sem festas, silêncio das 22h às 8h. Crianças sempre acompanhadas perto do lago, da hidromassagem e da fogueira. Entrada sozinha, com caixa de chave.</p>
-</div>
+</details>
 
+<div id="barraTopo">
 <div class="tabs" id="tabs">
 <button class="on" onclick="mostrar('dia',this)">Por dia</button>
 <button onclick="mostrar('refeicao',this)">Por refeição</button>
 <button onclick="mostrar('alimento',this)">Por alimento</button>
 <button onclick="mostrar('compras',this)">Lista de compras</button>
 <button onclick="mostrar('contas',this)">Contas e acerto</button>
+</div>
 </div>
 
 <div id="view-dia"></div>
@@ -112,7 +129,7 @@ footer{padding:20px 16px 40px;color:#5b655e}
 <script>
 var SENHA="123deoliveira4";
 var CHAVE="chale-natal-2026-v1";
-var ICONE_CASA='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg>';
+var ICONE_CASA='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg>';
 
 var PRATOS={
 "pao-queijo":{nome:"Pão de queijo",tipo:"Café da manhã",porcoes:30,unidade:"unidades",ing:[
@@ -205,7 +222,9 @@ return {plano:JSON.parse(JSON.stringify(PLANO_INICIAL)),pratos:JSON.parse(JSON.s
 var estado=padraoEstado();
 try{var salvo=localStorage.getItem(CHAVE); if(salvo){estado=JSON.parse(salvo)}}catch(e){}
 function salvar(){try{localStorage.setItem(CHAVE,JSON.stringify(estado))}catch(e){}}
-function dinheiro(v){return Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"CAD"})}
+function num(v){var n=Number(String(v==null?"":v).replace(",","."));return isNaN(n)?0:n}
+function normalizarNumero(v){if(v==null)return "";var s=String(v).trim().replace(/\s/g,"").replace(",",".");if(s===""||s===".")return "";var n=Number(s);return isNaN(n)?"":String(n)}
+function dinheiro(v){return num(v).toLocaleString("pt-BR",{style:"currency",currency:"CAD"})}
 function fmtQtd(v){return (Math.round(v*100)/100).toString().replace(".",",")}
 
 function entrar(){
@@ -265,6 +284,7 @@ h+='</div>';
 }
 h+='</div>';
 }
+if(ultimoPlano){h+='<p><button class="small ghost" onclick="desfazerTirar()">Desfazer a última retirada</button></p>'}
 document.getElementById("view-dia").innerHTML=h;
 }
 function addRefeicao(di){
@@ -275,8 +295,6 @@ estado.plano[di].refeicoes.push({nome:nome,pratos:[]});
 salvar(); render();
 }
 function tirarRefeicao(di,ri){
-var ref=estado.plano[di].refeicoes[ri];
-if(ref.pratos.length>0 && !confirm("Tirar a refeição "+ref.nome+" com todos os pratos dela? A lista de compras será recalculada."))return;
 ultimoPlano=JSON.stringify(estado.plano);
 estado.plano[di].refeicoes.splice(ri,1);
 recalcular(); salvar(); render();
@@ -298,7 +316,6 @@ estado.plano[di].refeicoes[ri].pratos.push(s.value);
 recalcular(); salvar(); render();
 }
 function tirarPrato(di,ri,pi){
-if(!confirm("Tirar este prato desta refeição? A lista de compras será recalculada."))return;
 ultimoPlano=JSON.stringify(estado.plano);
 estado.plano[di].refeicoes[ri].pratos.splice(pi,1);
 recalcular(); salvar(); render(); fechar();
@@ -352,14 +369,14 @@ var m=multDe(chave);
 var h='<h2 style="margin-top:0">'+p.nome+'</h2><p class="muted">'+p.tipo+' - base para 9 pessoas, 7 porções cheias e 2 bebês com porção pequena.</p>';
 h+='<div class="row"><span><strong>Quantidade deste prato nesta refeição:</strong></span><button class="small" onclick="mudarMult(\''+chave+'\',-0.5)">Menos</button><strong>x '+m+'</strong><button class="small" onclick="mudarMult(\''+chave+'\',0.5)">Mais</button></div>';
 if(p.ing.length===0){h+='<p><strong>Este prato ainda não tem ingredientes.</strong> Use Adicionar ingrediente abaixo, um por vez, com nome, quantidade e unidade.</p>'}
-h+='<table><tr><th>Ingrediente</th><th>Quantidade</th><th>Onde comprar</th><th></th></tr>';
+h+='<div class="scroll"><table><tr><th>Ingrediente</th><th>Quantidade</th><th>Onde comprar</th><th></th></tr>';
 for(var i=0;i<p.ing.length;i++){
 var g=p.ing[i];
-h+='<tr><td><input value="'+g[0]+'" onchange="editarIng(\''+id+'\','+i+',0,this.value)"></td><td><div class="row"><input type="number" step="any" value="'+g[1]+'" onchange="editarIng(\''+id+'\','+i+',1,this.value)"><input value="'+g[2]+'" onchange="editarIng(\''+id+'\','+i+',2,this.value)"></div><span class="muted">Na refeição: '+fmtQtd(g[1]*m)+' '+g[2]+'</span></td><td>'+g[3]+'</td><td><button class="small danger" onclick="tirarIng(\''+id+'\','+i+')">Tirar</button></td></tr>';
+h+='<tr><td><input value="'+g[0]+'" onchange="editarIng(\''+id+'\','+i+',0,this.value)"></td><td><div class="row"><input type="text" inputmode="decimal" value="'+g[1]+'" onchange="editarIng(\''+id+'\','+i+',1,this.value)"><input value="'+g[2]+'" onchange="editarIng(\''+id+'\','+i+',2,this.value)"></div><span class="muted">Na refeição: '+fmtQtd(g[1]*m)+' '+g[2]+'</span></td><td>'+g[3]+'</td><td><button class="small danger" onclick="tirarIng(\''+id+'\','+i+')">Tirar</button></td></tr>';
 }
-h+='</table>';
+h+='</table></div>';
 h+='<p><button class="small danger" onclick="tirarPrato('+di+','+ri+','+pi+')">Tirar este prato desta refeição</button> '+(ultimoPlano?'<button class="small ghost" onclick="desfazerTirar();fechar()">Desfazer a última retirada</button>':'')+'</p>';
-h+='<h3>Adicionar ingrediente</h3><div class="row"><input id="ning-nome" placeholder="Ingrediente"><input id="ning-qtd" type="number" placeholder="Qtd"><input id="ning-un" placeholder="Unidade, ex: g"><button onclick="addIng(\''+id+'\')">Adicionar</button></div>';
+h+='<h3>Adicionar ingrediente</h3><div class="row"><input id="ning-nome" placeholder="Ingrediente"><input id="ning-qtd" type="text" inputmode="decimal" placeholder="Qtd"><input id="ning-un" placeholder="Unidade, ex: g"><button onclick="addIng(\''+id+'\')">Adicionar</button></div>';
 h+='<p><button class="ghost" onclick="fechar()">Fechar (Esc)</button></p>';
 document.getElementById("modal").innerHTML='<button class="small ghost" style="float:right" onclick="fechar()">X Fechar</button>'+h;
 document.getElementById("modalBack").style.display="flex";
@@ -371,7 +388,7 @@ estado.mult[chave]=v; recalcular(); salvar(); render();
 var partes=chave.split("|"); abrirPrato(partes[0],Number(partes[1]),Number(partes[2]),Number(partes[3]));
 }
 function editarIng(id,i,campo,valor){
-if(campo===1){estado.pratos[id].ing[i][1]=Number(valor)||0}else{estado.pratos[id].ing[i][campo]=valor}
+if(campo===1){estado.pratos[id].ing[i][1]=num(valor)}else{estado.pratos[id].ing[i][campo]=valor}
 recalcular(); salvar(); render();
 }
 function tirarIng(id,i){
@@ -380,7 +397,7 @@ recalcular(); salvar(); render(); abrirPrato(contextoPrato.id,contextoPrato.di,c
 }
 function addIng(id){
 var n=document.getElementById("ning-nome").value.trim();
-var q=Number(document.getElementById("ning-qtd").value)||0;
+var q=num(document.getElementById("ning-qtd").value);
 var u=document.getElementById("ning-un").value.trim()||"un";
 if(!n||!q){alert("Digite o ingrediente e a quantidade.");return}
 estado.pratos[id].ing.push([n,q,u,"Mercado"]);
@@ -398,16 +415,16 @@ function renderCompras(){
 var cats={};
 for(var k in estado.compras){var it=estado.compras[k];if(!cats[it.cat])cats[it.cat]=[];cats[it.cat].push(it)}
 var total=0,comprados=0,totalItens=0;
-for(var k2 in estado.compras){totalItens+=1;if(estado.compras[k2].comprado)comprados+=1;if(!estado.compras[k2].emCasa)total+=Number(estado.compras[k2].custo||0)}
+for(var k2 in estado.compras){totalItens+=1;if(estado.compras[k2].comprado)comprados+=1;if(!estado.compras[k2].emCasa)total+=num(estado.compras[k2].custo)}
 var h='<div class="card"><h2 style="margin-top:0">Lista de compras, tudo para comprar no Quebec</h2><p><button class="small" onclick="filtroCompras=\'todas\';renderCompras()">Todas</button> <button class="small" onclick="filtroCompras=\'falta\';renderCompras()">Falta comprar</button> <button class="small" onclick="filtroCompras=\'compradas\';renderCompras()">Já compradas</button></p><p><strong>'+comprados+' de '+totalItens+' itens comprados.</strong> Total com preço lançado até agora: <strong>'+dinheiro(total)+'</strong>. O total do chalé entra na aba Contas e acerto.</p><p class="muted">Legenda: '+ICONE_CASA+' Já tinha em casa, custo 0 dólar.</p><p class="muted">Marque Comprado, coloque o preço em dólares canadenses e diga quem pagou. Se você já tinha em casa, marque a casinha ao lado do item. O custo vira 0 dólar e o item continua na lista para controle.</p>';
 for(var c in cats){
-h+='<h3>'+c+'</h3><div class="scroll"><table><tr><th>Item</th><th>Qtd</th><th>Comprado</th><th>Custo</th><th>Quem pagou</th></tr>';
+h+='<h3>'+c+'</h3><div class="scroll"><table class="tabela-compras"><tr><th>Item</th><th>Qtd</th><th>Comprado</th><th>Custo</th><th>Quem pagou</th></tr>';
 for(var i=0;i<cats[c].length;i++){
 var it=cats[c][i];
 if(filtroCompras==='falta' && it.comprado){continue}
 if(filtroCompras==='compradas' && !it.comprado){continue}
 var key=it.nome+" | "+it.un;
-h+='<tr class="'+(it.comprado?'comprado':'')+'"><td><strong>'+it.nome+'</strong>'+(it.obs?'<br><span class="muted">'+it.obs+'</span>':'')+'<br><label style="font-weight:400" title="Já tinha em casa, custo 0 dólar"><input type="checkbox" aria-label="Já tinha em casa, custo 0 dólar" style="width:auto" '+(it.emCasa?'checked':'')+' onchange="casa(\''+key.replace(/'/g,"")+'\',this.checked)"> '+ICONE_CASA+'</label></td><td class="num">'+fmtQtd(it.qtd)+' '+it.un+'</td><td><input type="checkbox" style="width:auto" '+(it.comprado?'checked':'')+' onchange="comprado(\''+key.replace(/'/g,"")+'\',this.checked)"></td><td><input type="text" inputmode="decimal" placeholder="0,00" value="'+it.custo+'" '+(it.emCasa?'disabled':'')+' onchange="custoItem(\''+key.replace(/'/g,"")+'\',this.value)"></td><td><select onchange="pagoItem(\''+key.replace(/'/g,"")+'\',this.value)"><option value="">Ninguém</option><option value="D" '+(it.pagoPor==="D"?"selected":"")+'>D, Dedo</option><option value="R" '+(it.pagoPor==="R"?"selected":"")+'>R, Rabo</option></select></td></tr>';
+h+='<tr class="'+(it.comprado?'comprado':'')+'"><td class="col-item"><strong>'+it.nome+'</strong>'+(it.obs?'<br><span class="muted">'+it.obs+'</span>':'')+'<br><label style="font-weight:400;display:inline-block;padding:8px 4px" title="Já tinha em casa, custo 0 dólar"><input type="checkbox" aria-label="Já tinha em casa, custo 0 dólar" style="width:24px;height:24px" '+(it.emCasa?'checked':'')+' onchange="casa(\''+key.replace(/'/g,"")+'\',this.checked)"> '+ICONE_CASA+'</label></td><td class="num col-qtd">'+fmtQtd(it.qtd)+' '+it.un+'</td><td class="col-comprado"><label class="check-grande" aria-label="Comprado"><input type="checkbox" style="width:24px;height:24px" '+(it.comprado?'checked':'')+' onchange="comprado(\''+key.replace(/'/g,"")+'\',this.checked)"></label></td><td class="col-custo"><input type="text" inputmode="decimal" placeholder="0,00" value="'+it.custo+'" '+(it.emCasa?'disabled':'')+' onchange="custoItem(\''+key.replace(/'/g,"")+'\',this.value)"></td><td class="col-pagador"><select onchange="pagoItem(\''+key.replace(/'/g,"")+'\',this.value)"><option value="">Ninguém</option><option value="D" '+(it.pagoPor==="D"?"selected":"")+'>D, Dedo</option><option value="R" '+(it.pagoPor==="R"?"selected":"")+'>R, Rabo</option></select></td></tr>';
 }
 h+='</table></div>';
 }
@@ -417,27 +434,33 @@ document.getElementById("view-compras").innerHTML=h;
 function keySeguro(s){return s}
 function comprado(k,v){estado.compras[k].comprado=v;salvar();renderCompras()}
 function casa(k,v){estado.compras[k].emCasa=v;if(v){estado.compras[k].custo="0"}salvar();render()}
-function custoItem(k,v){estado.compras[k].custo=v;salvar();renderContas()}
+function custoItem(k,v){estado.compras[k].custo=normalizarNumero(v);salvar();renderContas()}
+function custoDoChale(v){estado.chale.custo=normalizarNumero(v);salvar();renderContas()}
 function pagoItem(k,v){estado.compras[k].pagoPor=v;salvar();renderContas()}
 function copiarLista(){
 var t="Lista de compras, Chalé de Natal 2026\n";
 for(var k in estado.compras){var it=estado.compras[k];t+=(it.comprado?"[x] ":"[ ] ")+fmtQtd(it.qtd)+" "+it.un+" "+it.nome+" ("+it.cat+")\n"}
 if(navigator.clipboard){navigator.clipboard.writeText(t);alert("Lista copiada.")}else{alert(t)}
 }
+var ultimoEstado=null;
 function redefinir(){
-if(!confirm("Apagar todos os preços, marcas e mudanças e voltar ao plano inicial?"))return;
+ultimoEstado=JSON.stringify(estado);
 localStorage.removeItem(CHAVE);estado=padraoEstado();salvar();render();
+}
+function desfazerRedefinir(){
+if(!ultimoEstado){return}
+estado=JSON.parse(ultimoEstado);ultimoEstado=null;salvar();render();
 }
 function renderContas(){
 var totalCompras=0,pagoD=0,pagoR=0;
 for(var k in estado.compras){
 var it=estado.compras[k];
-var c=it.emCasa?0:Number(it.custo||0);
+var c=it.emCasa?0:num(it.custo);
 totalCompras+=c;
 if(it.pagoPor==="D")pagoD+=c;
 if(it.pagoPor==="R")pagoR+=c;
 }
-var custoChale=Number(estado.chale.custo||0);
+var custoChale=num(estado.chale.custo);
 if(estado.chale.pagoPor==="D")pagoD+=custoChale;
 if(estado.chale.pagoPor==="R")pagoR+=custoChale;
 var total=totalCompras+custoChale;
@@ -445,13 +468,13 @@ var parte=total/2;
 var faltaD=parte-pagoD;
 var faltaR=parte-pagoR;
 var semPreco=0, semPagador=0, semPagadorValor=0;
-for(var kk in estado.compras){var ii=estado.compras[kk]; if(!ii.emCasa && Number(ii.custo||0)===0){semPreco+=1} if(!ii.emCasa && Number(ii.custo||0)>0 && !ii.pagoPor){semPagador+=1; semPagadorValor+=Number(ii.custo)}}
+for(var kk in estado.compras){var ii=estado.compras[kk]; if(!ii.emCasa && num(ii.custo)===0){semPreco+=1} if(!ii.emCasa && num(ii.custo)>0 && !ii.pagoPor){semPagador+=1; semPagadorValor+=num(ii.custo)}}
 var h='<div class="card"><h2 style="margin-top:0">Contas e acerto, dividido por 2</h2>';
 if(semPreco>0){h+='<p class="warn">Atenção: '+semPreco+' itens ainda estão sem preço lançado. O acerto só fica completo quando todos tiverem preço.</p>'}
 if(semPagador>0){h+='<p class="warn">Atenção: '+semPagador+' itens com custo, no total de '+dinheiro(semPagadorValor)+', estão sem quem pagou. Eles entram no total, mas não são creditados nem para D nem para R.</p>'}
-if(Number(estado.chale.custo||0)===0){h+='<p class="warn">Atenção: o custo do chalé ainda não foi confirmado. O total acima vale 0 para o chalé até você lançar o valor.</p>'};
+if(num(estado.chale.custo)===0){h+='<p class="warn">Atenção: o custo do chalé ainda não foi confirmado. O total acima vale 0 para o chalé até você lançar o valor.</p>'};
 h+='<p>Só D, Dedo, e R, Rabo, pagam. Tudo é dividido por 2, em partes iguais. Se uma pessoa quiser pagar mais que a outra, não tem problema. O acerto mostra o que falta, ou o que ela tem a receber.</p>';
-h+='<label>Custo do chalé em dólares canadenses</label><input type="number" min="0" step="0.01" placeholder="Coloque o valor confirmado" value="'+estado.chale.custo+'" onchange="estado.chale.custo=this.value;salvar();renderContas()">';
+h+='<label>Custo do chalé em dólares canadenses</label><input type="text" inputmode="decimal" placeholder="Coloque o valor confirmado" value="'+estado.chale.custo+'" onchange="custoDoChale(this.value)">';
 h+='<label>Quem pagou o chalé</label><select onchange="estado.chale.pagoPor=this.value;salvar();renderContas()"><option value="">Ninguém ainda</option><option value="D" '+(estado.chale.pagoPor==="D"?"selected":"")+'>D, Dedo</option><option value="R" '+(estado.chale.pagoPor==="R"?"selected":"")+'>R, Rabo</option></select>';
 h+='<p class="muted">'+estado.chale.obs+'</p>';
 h+='<div class="grid"><div class="card"><div class="muted">Total de compras com preço lançado</div><div class="big">'+dinheiro(totalCompras)+'</div></div><div class="card"><div class="muted">Custo do chalé</div><div class="big">'+dinheiro(custoChale)+'</div></div><div class="card"><div class="muted">Total geral</div><div class="big">'+dinheiro(total)+'</div></div><div class="card"><div class="muted">Cada um paga, total dividido por 2</div><div class="big">'+dinheiro(parte)+'</div></div></div>';
@@ -461,16 +484,16 @@ else if(faltaR>0.009 && faltaD<-0.009){transf='<p class="ok">Para zerar: R trans
 else if(faltaD>0.009 && faltaR>0.009){transf='<p class="warn">Os dois ainda devem, porque há custo sem quem pagou. Lance quem pagou em cada item para saber para quem transferir.</p>'}
 h+=transf;
 h+='<div class="grid"><div class="card"><h3 style="margin-top:0">D, Dedo</h3><p>Já pagou: <strong>'+dinheiro(pagoD)+'</strong></p><p>'+(faltaD>0.009?'Ainda falta pagar: <span class="warn">'+dinheiro(faltaD)+'</span>':(faltaD<-0.009?'Pagou a mais. Tem a receber: <span class="ok">'+dinheiro(-faltaD)+'</span>':'<span class="ok">Acerto feito. Não falta nada.</span>'))+'</p></div><div class="card"><h3 style="margin-top:0">R, Rabo</h3><p>Já pagou: <strong>'+dinheiro(pagoR)+'</strong></p><p>'+(faltaR>0.009?'Ainda falta pagar: <span class="warn">'+dinheiro(faltaR)+'</span>':(faltaR<-0.009?'Pagou a mais. Tem a receber: <span class="ok">'+dinheiro(-faltaR)+'</span>':'<span class="ok">Acerto feito. Não falta nada.</span>'))+'</p></div></div>';
-h+='<h3>Detalhes de cada custo</h3><table><tr><th>Item</th><th>Custo</th><th>Quem pagou</th><th>Comprado</th></tr>';
+h+='<h3>Detalhes de cada custo</h3><div class="scroll"><table><tr><th>Item</th><th>Custo</th><th>Quem pagou</th><th>Comprado</th></tr>';
 if(custoChale>0){h+='<tr><td><strong>Chalé, 23 a 27 de dezembro</strong></td><td>'+dinheiro(custoChale)+'</td><td>'+(estado.chale.pagoPor||"Ninguém")+'</td><td>A confirmar</td></tr>'} else {h+='<tr><td><strong>Chalé, 23 a 27 de dezembro</strong></td><td>Sem preço lançado</td><td>'+(estado.chale.pagoPor||"Ninguém")+'</td><td>A confirmar</td></tr>'}
 for(var k2 in estado.compras){
 var it2=estado.compras[k2];
 if(it2.emCasa){h+='<tr><td>'+it2.nome+' <span class="muted">, já tinha em casa</span></td><td>$ 0,00</td><td>'+(it2.pagoPor||"Ninguém")+'</td><td>'+(it2.comprado?"Sim":"Não")+'</td></tr>'}
-else if(Number(it2.custo||0)>0){h+='<tr><td>'+it2.nome+'</td><td>'+dinheiro(it2.custo)+'</td><td>'+(it2.pagoPor||"Ninguém")+'</td><td>'+(it2.comprado?"Sim":"Não")+'</td></tr>'}
+else if(num(it2.custo)>0){h+='<tr><td>'+it2.nome+'</td><td>'+dinheiro(it2.custo)+'</td><td>'+(it2.pagoPor||"Ninguém")+'</td><td>'+(it2.comprado?"Sim":"Não")+'</td></tr>'}
 else{h+='<tr><td>'+it2.nome+'</td><td>Sem preço lançado</td><td>'+(it2.pagoPor||"Ninguém")+'</td><td>'+(it2.comprado?"Sim":"Não")+'</td></tr>'}
 }
-h+='</table><p class="muted">Itens sem preço lançado não entram no total. Coloque o preço na lista de compras para o acerto ficar completo.</p>';
-h+='<h3>Exportar e importar os dados</h3><p class="muted">Os dados ficam só neste aparelho. Exporte para guardar ou para passar para outro aparelho, e importe o arquivo lá.</p><p><button class="ghost" onclick="exportar()">Exportar dados</button> <label class="ghost" style="display:inline-block;padding:10px 14px;border:1px solid #14532d;border-radius:10px;cursor:pointer">Importar dados<input type="file" accept="application/json" style="display:none" onchange="importar(this)"></label> <button class="danger" onclick="redefinir()">Redefinir tudo</button></p><p class="muted">Redefinir tudo apaga preços, marcas, quem pagou e todas as mudanças de pratos e ingredientes, e volta ao plano inicial.</p></div>';
+h+='</table></div><p class="muted">Itens sem preço lançado não entram no total. Coloque o preço na lista de compras para o acerto ficar completo.</p>';
+h+='<h3>Exportar e importar os dados</h3><p class="muted">Os dados ficam só neste aparelho. Exporte para guardar ou para passar para outro aparelho, e importe o arquivo lá.</p><p><button class="ghost" onclick="exportar()">Exportar dados</button> <label class="ghost" style="display:inline-block;padding:10px 14px;border:1px solid #14532d;border-radius:10px;cursor:pointer">Importar dados<input type="file" accept="application/json" style="display:none" onchange="importar(this)"></label> <button class="danger" onclick="redefinir()">Redefinir tudo</button></p><p class="muted">Redefinir tudo apaga preços, marcas, quem pagou e todas as mudanças de pratos e ingredientes, e volta ao plano inicial.</p>'+(ultimoEstado?'<p><button class="ghost" onclick="desfazerRedefinir()">Desfazer redefinição</button></p>':'')+'</div>';
 document.getElementById("view-contas").innerHTML=h;
 }
 function exportar(){
