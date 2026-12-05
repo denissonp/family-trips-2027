@@ -346,7 +346,7 @@ h+='<div class="card day"><h2 style="margin-top:0">'+dia.data+'</h2>';
 if(dia.nota){h+='<p class="muted">'+dia.nota+'</p>'}
 for(var ri=0;ri<dia.refeicoes.length;ri++){
 var ref=dia.refeicoes[ri];
-h+='<div class="meal"><strong>'+ref.nome+'</strong> <button class="small ghost" onclick="tirarRefeicao('+di+','+ri+')">Tirar refeição</button><br>';
+h+='<div class="meal"><strong>'+ref.nome+'</strong> <button class="small ghost" style="color:#991b1b;border-color:#991b1b" onclick="tirarRefeicao('+di+','+ri+')">Tirar refeição</button><br>';
 if(ref.pratos.length===0){h+='<span class="muted">Nenhum prato. Use Adicionar prato.</span><br>'}
 for(var pi=0;pi<ref.pratos.length;pi++){h+=pratoHtml(ref.pratos[pi],di,ri,pi)}
 h+='<div class="row" style="margin-top:8px"><input id="novo-prato-'+di+'-'+ri+'" placeholder="Nome do prato novo, ex: Salada de frutas"><button class="small" onclick="criarPrato('+di+','+ri+')">Criar prato novo</button></div>';
