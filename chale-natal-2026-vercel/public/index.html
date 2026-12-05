@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chalé de Natal 2026</title>
+<style>
+body{font-family:system-ui,Arial,sans-serif;margin:0;background:#fdf8ef;color:#24312a;line-height:1.5}
+header{background:#14532d;color:#fff;padding:22px 16px 18px}
+header h1{margin:0;font-size:28px}
+header p{margin:6px 0 0;opacity:.95}
+.wrap{max-width:1020px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid #e5dcc8;border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.alert{background:#fff3cd;border:2px solid #b45309;border-radius:14px;padding:16px;margin:14px 0}
+.alert h2{margin:0 0 8px;color:#7c2d12}
+button{border:0;border-radius:10px;padding:10px 14px;font-size:16px;cursor:pointer;background:#14532d;color:#fff}
+button.ghost{background:#fff;color:#14532d;border:1px solid #14532d}
+button.small{padding:6px 10px;font-size:14px}
+button.danger{background:#991b1b}
+input,select,textarea{font-size:16px;padding:9px;border:1px solid #b8b0a0;border-radius:9px;width:100%;box-sizing:border-box}
+label{font-weight:700;display:block;margin:10px 0 4px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;position:sticky;top:0;background:#fdf8ef;padding:10px 0;z-index:10}
+.scroll{overflow-x:auto}
+tr.comprado td{opacity:.6}
+tr.comprado td:first-child{text-decoration:line-through}
+.tabs button{background:#e7e0cf;color:#24312a}
+.tabs button.on{background:#14532d;color:#fff}
+.day{border-top:3px solid #14532d}
+.meal{margin:12px 0;padding:12px;background:#f8f3e6;border-radius:10px}
+.dish{display:inline-block;background:#fff;border:1px solid #14532d;color:#14532d;border-radius:999px;padding:8px 12px;margin:4px;cursor:pointer;font-size:15px}
+.dish small{color:#666}
+.pill{display:inline-block;background:#dcfce7;border-radius:999px;padding:3px 9px;font-size:13px;margin:2px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
+th{background:#f1ead8}
+.num{font-variant-numeric:tabular-nums}
+.big{font-size:26px;font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}header h1{font-size:24px}}
+.modalBack{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-start;justify-content:center;padding:20px;z-index:20}
+.modal{background:#fff;border-radius:14px;max-width:680px;width:100%;padding:18px;max-height:90vh;overflow:auto}
+.hidden{display:none}
+.muted{color:#5b655e}
+.ok{color:#14532d;font-weight:700}
+.warn{color:#991b1b;font-weight:700}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row input,.row select{width:auto;flex:1;min-width:110px}
+footer{padding:20px 16px 40px;color:#5b655e}
+</style>
+</head>
+<body>
+<div id="gate" class="wrap" style="max-width:520px;padding-top:60px">
+<div class="card" style="text-align:center">
+<h1>Chalé de Natal 2026</h1>
+
+<label for="pw" style="text-align:left">Senha para entrar</label>
+<div class="row"><input id="pw" type="password" placeholder="Digite a senha" autocomplete="off"><button type="button" class="ghost small" id="btnSenha" onclick="toggleSenha()" aria-label="Mostrar senha">Mostrar</button></div>
+<p id="pwErr" class="warn hidden">Senha incorreta. Tente de novo.</p>
+<p><button onclick="entrar()" style="width:100%">Entrar</button></p>
+<p class="muted" style="font-size:14px">Só quem tem a senha vê o cardápio, a lista de compras e as contas. É uma barreira simples para a família, não é proteção real contra quem abrir o código da página.</p>
+</div>
+</div>
+
+<div id="app" class="hidden">
+<header>
+<div class="wrap" style="padding:0">
+<h1>Chalé de Natal 2026</h1>
+<p>23 a 27 de dezembro de 2026. 4 adultos e 5 crianças com menos de 7 anos, sendo 2 bebês.</p>
+<p>Entrada: quarta, 23 de dezembro, depois das 15h. Saída: domingo, 27 de dezembro, antes das 11h. <button class="small ghost" onclick="sair()" style="margin-left:8px">Sair</button> <button class="small ghost" onclick="atualizarDoServidor(true)">Atualizar dados</button></p>
+<p id="syncStatus" style="font-size:14px">Dados compartilhados. Entrando no servidor.</p>
+</div>
+</header>
+<div class="wrap">
+
+<div class="card">
+<h2 style="margin-top:0">O que já tem no chalé, não precisa comprar</h2>
+<p>Cozinha completa: geladeira, freezer, micro-ondas, fogão elétrico, forno de aço inox, lava-louças, cafeteira Keurig, torradeira, panelas e frigideiras, óleo, sal e pimenta, pratos, tigelas, copos, talheres, taças de vinho e mesa de jantar.</p>
+<p>Lá fora: churrasqueira a gás, cozinha externa, área externa para comer, fogueira e utensílios de churrasco. O churrasco do dia 25 usa a churrasqueira a gás do chalé, sem carvão.</p>
+<p>Também tem: máquina de lavar e secadora, roupa de cama, banheira, secador de cabelo, louça infantil, jogos de tabuleiro, parquinho, lareira interna, Wi-Fi, TV, estacionamento grátis e banheira de hidromassagem para até 6 pessoas.</p>
+<p class="muted">Leve toalhas, papel higiênico e produtos de higiene para garantir, mesmo com roupa de cama incluída.</p>
+<p>Regras da casa: sem fumar, sem animais, sem festas, silêncio das 22h às 8h. Crianças sempre acompanhadas perto do lago, da hidromassagem e da fogueira. Entrada sozinha, com caixa de chave.</p>
+</div>
+
+<div class="tabs" id="tabs">
+<button class="on" onclick="mostrar('dia',this)">Por dia</button>
+<button onclick="mostrar('refeicao',this)">Por refeição</button>
+<button onclick="mostrar('alimento',this)">Por alimento</button>
+<button onclick="mostrar('compras',this)">Lista de compras</button>
+<button onclick="mostrar('contas',this)">Contas e acerto</button>
+</div>
+
+<div id="view-dia"></div>
+<div id="view-refeicao" class="hidden"></div>
+<div id="view-alimento" class="hidden"></div>
+<div id="view-compras" class="hidden"></div>
+<div id="view-contas" class="hidden"></div>
+
+<div class="card">
+<h2>Como usar</h2>
+<p>Toque em um prato para ver os ingredientes e a quantidade para 9 pessoas. As quantidades já consideram 7 pessoas comendo porção cheia e 2 bebês com porção pequena.</p>
+<p>Você pode trocar a quantidade de um prato, tirar um prato de uma refeição, colocar outro prato no lugar, mudar um ingrediente e marcar um item como já tinha em casa, com custo zero. Tudo fica salvo no servidor e aparece para todo mundo, em qualquer aparelho, depois de entrar com a senha. Se outra pessoa mudar algo, toque em Atualizar dados no topo para ver a mudança. Use Exportar e Importar, na aba Contas e acerto, só como cópia de segurança.</p><p><strong>Não precisa comprar, já tem no chalé:</strong> óleo, sal e pimenta, panelas e frigideiras, e água para o cuscuz. Esses itens não entram na lista de compras.</p>
+<p>Na lista de compras, marque o que já foi comprado, coloque o preço pago e diga quem pagou, D ou R. No fim, tudo é dividido por 2. D é Dedo e R é Rabo.</p>
+<p>Todos os ingredientes desta lista podem ser comprados no Quebec, em mercados como IGA, Metro e Walmart, e os itens brasileiros, como polvilho, goma de tapioca e flocão de milho, em mercados brasileiros de Montreal ou na seção internacional.</p>
+</div>
+
+</div>
+<footer><div class="wrap">Feito para a família, em português. Senha de entrada definida pela família. Os dados ficam salvos no servidor e são os mesmos para todo mundo. No botão Redefinir tudo você apaga os dados de todo mundo e volta ao plano inicial.</div></footer>
+</div>
+
+<div class="modalBack" id="modalBack" onclick="if(event.target===this) fechar()">
+<div class="modal" id="modal"></div>
+</div>
+
+<script>
+var SENHA="123deoliveira4";
+var CHAVE="chale-natal-2026-v1";
+
+var PRATOS={
+"pao-queijo":{nome:"Pão de queijo",tipo:"Café da manhã",porcoes:30,unidade:"unidades",ing:[
+["Polvilho doce",500,"g","Mercado"],["Queijo mussarela ralado",400,"g","Mercado"],["Leite integral",250,"ml","Mercado"],["Óleo vegetal",120,"ml","Já no chalé"],["Ovos",3,"un","Mercado"],["Sal",1,"colher de chá","Já no chalé"]]},
+"cuscuz":{nome:"Cuscuz nordestino",tipo:"Café da manhã",porcoes:9,unidade:"porções",ing:[
+["Flocão de milho",600,"g","Mercado brasileiro"],["Água",600,"ml","Chalé"],["Sal",1,"colher de chá","Já no chalé"],["Manteiga",50,"g","Mercado"],["Queijo mussarela ralado",200,"g","Mercado"]]},
+"tapioca":{nome:"Tapioca",tipo:"Café da manhã",porcoes:9,unidade:"porções",ing:[
+["Goma de tapioca",500,"g","Mercado brasileiro"],["Queijo mussarela ralado",300,"g","Mercado"],["Manteiga",30,"g","Mercado"]]},
+"panqueca":{nome:"Panqueca",tipo:"Café da manhã",porcoes:18,unidade:"unidades",ing:[
+["Farinha de trigo",400,"g","Mercado"],["Leite integral",500,"ml","Mercado"],["Ovos",3,"un","Mercado"],["Açúcar",2,"colheres","Mercado"],["Fermento em pó",1,"colher","Mercado"],["Manteiga",30,"g","Mercado"],["Xarope de bordo",250,"ml","Mercado"]]},
+"pao-forma":{nome:"Pão de forma na torradeira",tipo:"Café da manhã",porcoes:18,unidade:"fatias",ing:[
+["Pão de forma",2,"pacotes","Padaria"],["Manteiga",100,"g","Mercado"],["Geleia de morango",1,"pote","Mercado"]]},
+"ovo-mexido":{nome:"Ovo mexido",tipo:"Café da manhã",porcoes:9,unidade:"porções",ing:[
+["Ovos",12,"un","Mercado"],["Leite integral",100,"ml","Mercado"],["Manteiga",30,"g","Mercado"],["Sal",1,"pitada","Já no chalé"]]},
+"bacon-cafe":{nome:"Bacon",tipo:"Café da manhã",porcoes:9,unidade:"porções",ing:[
+["Bacon fatiado",500,"g","Mercado"]]},
+"hamburguer":{nome:"Hambúrguer",tipo:"Almoço e jantar",porcoes:9,unidade:"porções",ing:[
+["Pão de hambúrguer",9,"un","Padaria"],["Carne moída",1400,"g","Açougue"],["Queijo cheddar fatiado",9,"fatias","Mercado"],["Tomate",3,"un","Mercado"],["Alface",1,"un","Mercado"],["Cebola",1,"un","Mercado"],["Batata frita congelada",1000,"g","Mercado"]]},
+"churrasco":{nome:"Churrasco na churrasqueira a gás",tipo:"Almoço e jantar",porcoes:9,unidade:"porções",ing:[
+["Picanha",1500,"g","Açougue"],["Linguiça",1000,"g","Açougue"],["Coxa de frango",1000,"g","Açougue"],["Pão de alho",2,"pacotes","Mercado"],["Sal grosso",500,"g","Mercado"]]},
+"sopa-ervilha":{nome:"Sopa de ervilha",tipo:"Almoço e jantar",porcoes:9,unidade:"porções",ing:[
+["Ervilha seca partida",500,"g","Mercado"],["Bacon",200,"g","Mercado"],["Linguiça calabresa",300,"g","Açougue"],["Cenoura",2,"un","Mercado"],["Cebola",1,"un","Mercado"],["Batata",3,"un","Mercado"],["Caldo de legumes",1000,"ml","Mercado"]]},
+"pizza":{nome:"Pizza",tipo:"Almoço e jantar",porcoes:3,unidade:"pizzas grandes",ing:[
+["Massa de pizza pronta",3,"un","Mercado"],["Molho de tomate",500,"ml","Mercado"],["Queijo mussarela ralado",600,"g","Mercado"],["Pepperoni",200,"g","Mercado"],["Pimentão",1,"un","Mercado"],["Cebola",1,"un","Mercado"]]},
+"lasanha":{nome:"Lasanha",tipo:"Almoço e jantar",porcoes:9,unidade:"porções",ing:[
+["Massa para lasanha",500,"g","Mercado"],["Carne moída",1000,"g","Açougue"],["Molho de tomate",1200,"ml","Mercado"],["Queijo mussarela ralado",400,"g","Mercado"],["Presunto fatiado",200,"g","Mercado"],["Creme de leite",200,"ml","Mercado"],["Queijo parmesão ralado",100,"g","Mercado"]]},
+"macarrao":{nome:"Macarrão à bolonhesa",tipo:"Almoço e jantar",porcoes:9,unidade:"porções",ing:[
+["Macarrão penne",1000,"g","Mercado"],["Molho de tomate",700,"ml","Mercado"],["Carne moída",800,"g","Açougue"],["Queijo parmesão ralado",100,"g","Mercado"],["Alho",1,"cabeça","Mercado"]]},
+"arroz":{nome:"Arroz branco",tipo:"Acompanhamento",porcoes:9,unidade:"porções",ing:[
+["Arroz branco",1000,"g","Mercado"],["Alho",4,"dentes","Mercado"],["Óleo vegetal",2,"colheres","Já no chalé"],["Sal",1,"colher de chá","Já no chalé"]]},
+"frango-assado":{nome:"Frango assado",tipo:"Ceia de Natal",porcoes:9,unidade:"porções",ing:[
+["Frango inteiro",2,"un","Açougue"],["Alho",1,"cabeça","Mercado"],["Limão",2,"un","Mercado"],["Manteiga",100,"g","Mercado"],["Batata",1000,"g","Mercado"]]},
+"farofa":{nome:"Farofa de ovos e bacon",tipo:"Ceia de Natal",porcoes:9,unidade:"porções",ing:[
+["Farinha de mandioca torrada",500,"g","Mercado brasileiro"],["Ovos",6,"un","Mercado"],["Bacon",300,"g","Mercado"],["Cebola",1,"un","Mercado"],["Manteiga",80,"g","Mercado"]]},
+"rabanada":{nome:"Rabanada",tipo:"Ceia de Natal",porcoes:18,unidade:"fatias",ing:[
+["Pão brioche",10,"fatias grossas","Padaria"],["Leite integral",500,"ml","Mercado"],["Ovos",4,"un","Mercado"],["Açúcar",100,"g","Mercado"],["Canela em pó",2,"colheres","Mercado"],["Manteiga para fritar",50,"g","Mercado"]]},
+"arroz-lentilha":{nome:"Arroz com lentilha e cebola frita",tipo:"Ceia de Natal",porcoes:9,unidade:"porções",ing:[
+["Arroz branco",500,"g","Mercado"],["Lentilha",300,"g","Mercado"],["Cebola",3,"un","Mercado"],["Óleo vegetal",4,"colheres","Já no chalé"],["Sal",1,"colher de chá","Já no chalé"]]}
+};
+var EXTRAS=[
+["Café em cápsulas Keurig",2,"caixas","Bebidas","O chalé tem cafeteira Keurig, leve cápsulas compatíveis, não café moído solto."],
+["Leite integral",12,"L","Bebidas","3 garrafas de 4 L para os 5 dias, café, panqueca, ovo e rabanada."],
+["Suco de maçã",4,"L","Bebidas",""],
+["Suco de laranja",4,"L","Bebidas",""],
+["Refrigerante normal",8,"L","Bebidas","4 garrafas de 2 L."],
+["Refrigerante diet",8,"L","Bebidas","4 garrafas de 2 L."],
+["Vinho tinto",4,"garrafas","Bebidas","Para a ceia do dia 24."],
+["Água",12,"L","Bebidas","Para beber e cozinhar, além da água do chalé."],
+["Macaron",1,"caixa com 12","Sobremesa","Comprar pronto na padaria ou no mercado."],
+["Marshmallow",2,"pacotes","Sobremesa","Para a fogueira e para chocolate quente."],
+["Bolo pronto ou mistura para bolo",2,"caixas","Sobremesa","Se for mistura, some ovos e óleo da lista. Se for pronto, risque os ovos extras."],
+["Chocolate quente em pó",1,"pacote","Sobremesa","Para as noites frias com marshmallow."],
+["Papel higiênico",2,"pacotes","Levar para o chalé","O anúncio lista itens essenciais como não oferecidos, leve para garantir."],
+["Toalhas de banho extras",1,"kit","Levar para o chalé","Leve para garantir, mesmo com roupa de cama incluída."],
+["Sabonete e shampoo extras",1,"kit","Levar para o chalé","O anúncio lista shampoo e sabonete, leve reserva para 9 pessoas."]
+];
+var PLANO_INICIAL=[
+{data:"Quarta, 23 de dezembro",nota:"Chegada depois das 15h. Sem café da manhã e sem almoço no chalé neste dia.",refeicoes:[{nome:"Jantar",pratos:["hamburguer"]}]},
+{data:"Quinta, 24 de dezembro",nota:"Ceia de Natal à noite.",refeicoes:[{nome:"Café da manhã",pratos:["pao-queijo","ovo-mexido","bacon-cafe"]},{nome:"Almoço",pratos:["sopa-ervilha"]},{nome:"Ceia de Natal",pratos:["frango-assado","farofa","arroz-lentilha","rabanada"]}]},
+{data:"Sexta, 25 de dezembro",nota:"Natal.",refeicoes:[{nome:"Café da manhã",pratos:["panqueca","ovo-mexido","bacon-cafe"]},{nome:"Almoço",pratos:["churrasco","arroz"]},{nome:"Jantar",pratos:["pizza"]}]},
+{data:"Sábado, 26 de dezembro",nota:"",refeicoes:[{nome:"Café da manhã",pratos:["tapioca","cuscuz"]},{nome:"Almoço",pratos:["lasanha"]},{nome:"Jantar",pratos:["macarrao"]}]},
+{data:"Domingo, 27 de dezembro",nota:"Saída antes das 11h. Só café da manhã no chalé.",refeicoes:[{nome:"Café da manhã",pratos:["pao-forma","ovo-mexido"]}]}
+];
+function construirCompras(plano, pratos, mult){
+var compras={};
+function add(nome,qtd,un,cat,obs){
+if(cat==="Já no chalé"){return}
+if(nome==="Bacon fatiado"){nome="Bacon"}
+if(nome==="Leite integral" && un==="ml"){qtd=qtd/1000;un="L"}
+var k=nome+" | "+un;
+if(compras[k]){compras[k].qtd+=qtd}
+else{compras[k]={nome:nome,qtd:qtd,un:un,cat:cat,obs:obs||"",comprado:false,custo:"",pagoPor:"",emCasa:false}}
+}
+for(var d=0;d<plano.length;d++){
+for(var r=0;r<plano[d].refeicoes.length;r++){
+for(var pp=0;pp<plano[d].refeicoes[r].pratos.length;pp++){
+var idp=plano[d].refeicoes[r].pratos[pp];
+var pr=pratos[idp]; if(!pr){continue}
+var m=(mult||{})[idp+"|"+d+"|"+r+"|"+pp]||1;
+for(var i=0;i<pr.ing.length;i++){var g=pr.ing[i];add(g[0],g[1]*m,g[2],g[3],"")}
+}
+}
+}
+for(var e=0;e<EXTRAS.length;e++){var x=EXTRAS[e];add(x[0],x[1],x[2],x[3],x[4])}
+return compras;
+}
+function padraoEstado(){
+return {plano:JSON.parse(JSON.stringify(PLANO_INICIAL)),pratos:JSON.parse(JSON.stringify(PRATOS)),compras:construirCompras(PLANO_INICIAL,PRATOS,{}),chale:{custo:"",pagoPor:"",obs:"Coloque o valor total da reserva."},mult:{}};
+}
+var estado=padraoEstado();
+try{var salvo=localStorage.getItem(CHAVE); if(salvo){estado=JSON.parse(salvo)}}catch(e){}
+var senhaSessao="";
+try{senhaSessao=sessionStorage.getItem("chale-senha")||""}catch(e){}
+var salvandoServidor=false;
+var salvamentoPendente=false;
+var ultimoServidor=0;
+function mostrarSync(msg){var el=document.getElementById("syncStatus"); if(el){el.textContent=msg}}
+function salvar(){
+estado.atualizadoEm=Date.now();
+try{localStorage.setItem(CHAVE,JSON.stringify(estado))}catch(e){}
+salvarNoServidor();
+}
+function salvarNoServidor(){
+if(!senhaSessao){return}
+if(salvandoServidor){salvamentoPendente=true;return}
+salvandoServidor=true;
+mostrarSync("Salvando no servidor.");
+fetch("/api/state",{method:"POST",headers:{"Content-Type":"application/json","x-senha":senhaSessao},body:JSON.stringify(estado)}).then(function(r){
+if(!r.ok){throw new Error("falha "+r.status)}
+return r.json();
+}).then(function(d){
+ultimoServidor=d.atualizadoEm||estado.atualizadoEm;
+mostrarSync("Salvo no servidor. Todo mundo vê a mesma versão.");
+}).catch(function(){
+mostrarSync("Sem conexão com o servidor. Salvo só neste aparelho por enquanto.");
+}).finally(function(){
+salvandoServidor=false;
+if(salvamentoPendente){salvamentoPendente=false;salvarNoServidor()}
+});
+}
+function carregarDoServidor(mostrarMsg){
+if(!senhaSessao){return Promise.resolve(false)}
+mostrarSync("Buscando os dados do servidor.");
+return fetch("/api/state",{headers:{"x-senha":senhaSessao}}).then(function(r){
+if(r.status===404){return null}
+if(!r.ok){throw new Error("falha "+r.status)}
+return r.json();
+}).then(function(d){
+if(!d || !d.estado){return false}
+mostrarSync("Dados do servidor carregados.");
+estado=d.estado;
+ultimoServidor=d.atualizadoEm||0;
+try{localStorage.setItem(CHAVE,JSON.stringify(estado))}catch(e){}
+if(mostrarMsg){mostrarSync("Dados do servidor carregados.")}
+return true;
+}).catch(function(){
+mostrarSync("Não foi possível buscar os dados do servidor. Mostrando a cópia deste aparelho.");
+return false;
+});
+}
+function atualizarDoServidor(manual){
+carregarDoServidor(false).then(function(ok){
+if(ok){render(); if(manual){mostrarSync("Atualizado com os dados do servidor.")}}
+});
+}
+setInterval(function(){
+if(!senhaSessao || salvandoServidor){return}
+fetch("/api/state",{headers:{"x-senha":senhaSessao}}).then(function(r){return r.ok?r.json():null}).then(function(d){
+if(d && d.estado && d.atualizadoEm && d.atualizadoEm>ultimoServidor && d.atualizadoEm> (estado.atualizadoEm||0)){
+estado=d.estado; ultimoServidor=d.atualizadoEm;
+try{localStorage.setItem(CHAVE,JSON.stringify(estado))}catch(e){}
+render(); mostrarSync("Alguém atualizou os dados. Versão mais recente carregada.");
+}
+}).catch(function(){});
+},30000);
+function dinheiro(v){return Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"CAD"})}
+function fmtQtd(v){return (Math.round(v*100)/100).toString().replace(".",",")}
+
+function entrar(){
+var v=document.getElementById("pw").value;
+if(v===SENHA){
+senhaSessao=v;
+document.getElementById("gate").classList.add("hidden");document.getElementById("app").classList.remove("hidden");
+try{sessionStorage.setItem("chale-ok","1");sessionStorage.setItem("chale-senha",v)}catch(e){}
+render();
+carregarDoServidor(false).then(function(ok){
+if(ok){render();mostrarSync("Dados do servidor carregados. Todo mundo vê a mesma versão.")}
+else{salvarNoServidor()}
+});
+}
+else{document.getElementById("pwErr").classList.remove("hidden")}
+}
+function sair(){senhaSessao="";try{sessionStorage.removeItem("chale-ok");sessionStorage.removeItem("chale-senha")}catch(e){}document.getElementById("app").classList.add("hidden");document.getElementById("gate").classList.remove("hidden");document.getElementById("pw").value=""}
+document.addEventListener("keydown",function(e){if(e.key==="Escape")fechar()});
+document.getElementById("pw").addEventListener("keydown",function(e){if(e.key==="Enter")entrar()});
+function toggleSenha(){
+var inp=document.getElementById("pw");
+var btn=document.getElementById("btnSenha");
+if(inp.type==="password"){inp.type="text";btn.textContent="Ocultar";btn.setAttribute("aria-label","Ocultar senha")}
+else{inp.type="password";btn.textContent="Mostrar";btn.setAttribute("aria-label","Mostrar senha")}
+inp.focus();
+}
+var filtroCompras="todas";
+var contextoPrato={id:"",di:0,ri:0,pi:0};
+var ultimoPlano=null;
+try{if(sessionStorage.getItem("chale-ok")==="1" && senhaSessao){document.getElementById("gate").classList.add("hidden");document.getElementById("app").classList.remove("hidden");render();carregarDoServidor(false).then(function(ok){if(ok){render()}})}}catch(e){}
+function mostrar(id,btn){
+var ids=["dia","refeicao","alimento","compras","contas"];
+for(var i=0;i<ids.length;i++){document.getElementById("view-"+ids[i]).classList.add("hidden")}
+document.getElementById("view-"+id).classList.remove("hidden");
+var bs=document.querySelectorAll("#tabs button");
+for(var j=0;j<bs.length;j++){bs[j].classList.remove("on")}
+if(btn){btn.classList.add("on")}
+render();
+}
+function multDe(id){return estado.mult[id]||1}
+function pratoHtml(id,di,ri,pi){
+var p=estado.pratos[id]; if(!p)return "";
+var m=multDe(id+"|"+di+"|"+ri+"|"+pi);
+return '<button class="dish" onclick="abrirPrato(\''+id+'\','+di+','+ri+','+pi+')">'+p.nome+(m!==1?' <small>x'+m+'</small>':'')+' <small>ver ingredientes</small></button>';
+}
+function render(){
+renderDia(); renderRefeicao(); renderAlimento(); renderCompras(); renderContas();
+}
+function renderDia(){
+var h="";
+for(var di=0;di<estado.plano.length;di++){
+var dia=estado.plano[di];
+h+='<div class="card day"><h2 style="margin-top:0">'+dia.data+'</h2>';
+if(dia.nota){h+='<p class="muted">'+dia.nota+'</p>'}
+for(var ri=0;ri<dia.refeicoes.length;ri++){
+var ref=dia.refeicoes[ri];
+h+='<div class="meal"><strong>'+ref.nome+'</strong> <button class="small ghost" onclick="tirarRefeicao('+di+','+ri+')">Tirar refeição</button><br>';
+if(ref.pratos.length===0){h+='<span class="muted">Nenhum prato. Use Adicionar prato.</span><br>'}
+for(var pi=0;pi<ref.pratos.length;pi++){h+=pratoHtml(ref.pratos[pi],di,ri,pi)}
+h+='<div class="row" style="margin-top:8px"><input id="novo-prato-'+di+'-'+ri+'" placeholder="Nome do prato novo, ex: Salada de frutas"><button class="small" onclick="criarPrato('+di+','+ri+')">Criar prato novo</button></div>';
+h+='<div class="row" style="margin-top:8px"><select id="add-'+di+'-'+ri+'">';
+for(var k in estado.pratos){h+='<option value="'+k+'">'+estado.pratos[k].nome+'</option>'}
+h+='</select><button class="small" onclick="addPrato('+di+','+ri+')">Adicionar prato</button></div>';
+h+='<div class="row" style="margin-top:8px"><input id="nova-ref-'+di+'" placeholder="Nova refeição, ex: Lanche da tarde"><button class="small" onclick="addRefeicao('+di+')">Adicionar refeição</button></div>';
+h+='</div>';
+}
+h+='</div>';
+}
+document.getElementById("view-dia").innerHTML=h;
+}
+function addRefeicao(di){
+var inp=document.getElementById("nova-ref-"+di);
+var nome=inp.value.trim();
+if(!nome){alert("Digite o nome da refeição.");return}
+estado.plano[di].refeicoes.push({nome:nome,pratos:[]});
+salvar(); render();
+}
+function tirarRefeicao(di,ri){
+var ref=estado.plano[di].refeicoes[ri];
+if(ref.pratos.length>0 && !confirm("Tirar a refeição "+ref.nome+" com todos os pratos dela? A lista de compras será recalculada."))return;
+ultimoPlano=JSON.stringify(estado.plano);
+estado.plano[di].refeicoes.splice(ri,1);
+recalcular(); salvar(); render();
+}
+function criarPrato(di,ri){
+var inp=document.getElementById("novo-prato-"+di+"-"+ri);
+var nome=inp.value.trim();
+if(!nome){alert("Digite o nome do prato novo.");return}
+var id="custom-"+Date.now();
+estado.pratos[id]={nome:nome,tipo:estado.plano[di].refeicoes[ri].nome,porcoes:9,unidade:"porções",ing:[]};
+estado.plano[di].refeicoes[ri].pratos.push(id);
+var pi=estado.plano[di].refeicoes[ri].pratos.length-1;
+recalcular(); salvar(); render();
+abrirPrato(id,di,ri,pi);
+}
+function addPrato(di,ri){
+var s=document.getElementById("add-"+di+"-"+ri);
+estado.plano[di].refeicoes[ri].pratos.push(s.value);
+recalcular(); salvar(); render();
+}
+function tirarPrato(di,ri,pi){
+if(!confirm("Tirar este prato desta refeição? A lista de compras será recalculada."))return;
+ultimoPlano=JSON.stringify(estado.plano);
+estado.plano[di].refeicoes[ri].pratos.splice(pi,1);
+recalcular(); salvar(); render(); fechar();
+}
+function desfazerTirar(){
+if(!ultimoPlano){return}
+estado.plano=JSON.parse(ultimoPlano); ultimoPlano=null;
+recalcular(); salvar(); render();
+}
+function renderRefeicao(){
+var grupos={};
+for(var di=0;di<estado.plano.length;di++){
+for(var ri=0;ri<estado.plano[di].refeicoes.length;ri++){
+var ref=estado.plano[di].refeicoes[ri];
+if(!grupos[ref.nome])grupos[ref.nome]=[];
+for(var pi=0;pi<ref.pratos.length;pi++){grupos[ref.nome].push({id:ref.pratos[pi],dia:estado.plano[di].data,di:di,ri:ri,pi:pi})}
+}
+}
+var h='<div class="card"><h2 style="margin-top:0">Por refeição</h2><p class="muted">Toque em um prato para ver os ingredientes.</p>';
+for(var g in grupos){
+h+='<h3>'+g+'</h3>';
+for(var i=0;i<grupos[g].length;i++){var it=grupos[g][i];h+='<button class="dish" onclick="abrirPrato(\''+it.id+'\','+it.di+','+it.ri+','+it.pi+')">'+estado.pratos[it.id].nome+' <small>'+it.dia+'</small></button>'}
+}
+h+='<h3>Bebidas e sobremesas, todos os dias</h3><p>Café em cápsulas Keurig, leite, suco de maçã e de laranja, refrigerante normal e diet, vinho para a ceia, macaron, marshmallow e bolo. Estão na lista de compras.</p></div>';
+document.getElementById("view-refeicao").innerHTML=h;
+}
+function renderAlimento(){
+var mapa={};
+for(var di=0;di<estado.plano.length;di++){
+for(var ri=0;ri<estado.plano[di].refeicoes.length;ri++){
+for(var pi=0;pi<estado.plano[di].refeicoes[ri].pratos.length;pi++){
+var id=estado.plano[di].refeicoes[ri].pratos[pi];
+if(!mapa[id])mapa[id]=[];
+mapa[id].push({texto:estado.plano[di].data+" - "+estado.plano[di].refeicoes[ri].nome,di:di,ri:ri,pi:pi});
+}
+}
+}
+var h='<div class="card"><h2 style="margin-top:0">Por alimento, em quais refeições ele aparece</h2><div class="scroll"><table><tr><th>Prato</th><th>Onde aparece</th><th></th></tr>';
+for(var k in mapa){
+var prim=mapa[k][0];
+h+='<tr><td><strong>'+estado.pratos[k].nome+'</strong><br><span class="muted">'+estado.pratos[k].tipo+'</span></td><td>'+mapa[k].map(function(x){return x.texto}).join("<br>")+'</td><td><button class="small" onclick="abrirPrato(\''+k+'\','+prim.di+','+prim.ri+','+prim.pi+')">Ingredientes</button></td></tr>';
+}
+h+='</table></div></div>';
+document.getElementById("view-alimento").innerHTML=h;
+}
+function abrirPrato(id,di,ri,pi){
+var p=estado.pratos[id]; if(!p)return;
+contextoPrato={id:id,di:di,ri:ri,pi:pi};
+var chave=id+"|"+di+"|"+ri+"|"+pi;
+var m=multDe(chave);
+var h='<h2 style="margin-top:0">'+p.nome+'</h2><p class="muted">'+p.tipo+' - base para 9 pessoas, 7 porções cheias e 2 bebês com porção pequena.</p>';
+h+='<div class="row"><span><strong>Quantidade deste prato nesta refeição:</strong></span><button class="small" onclick="mudarMult(\''+chave+'\',-0.5)">Menos</button><strong>x '+m+'</strong><button class="small" onclick="mudarMult(\''+chave+'\',0.5)">Mais</button></div>';
+if(p.ing.length===0){h+='<p><strong>Este prato ainda não tem ingredientes.</strong> Use Adicionar ingrediente abaixo, um por vez, com nome, quantidade e unidade.</p>'}
+h+='<table><tr><th>Ingrediente</th><th>Quantidade</th><th>Onde comprar</th><th></th></tr>';
+for(var i=0;i<p.ing.length;i++){
+var g=p.ing[i];
+h+='<tr><td><input value="'+g[0]+'" onchange="editarIng(\''+id+'\','+i+',0,this.value)"></td><td><div class="row"><input type="number" step="any" value="'+g[1]+'" onchange="editarIng(\''+id+'\','+i+',1,this.value)"><input value="'+g[2]+'" onchange="editarIng(\''+id+'\','+i+',2,this.value)"></div><span class="muted">Na refeição: '+fmtQtd(g[1]*m)+' '+g[2]+'</span></td><td>'+g[3]+'</td><td><button class="small danger" onclick="tirarIng(\''+id+'\','+i+')">Tirar</button></td></tr>';
+}
+h+='</table>';
+h+='<p><button class="small danger" onclick="tirarPrato('+di+','+ri+','+pi+')">Tirar este prato desta refeição</button> '+(ultimoPlano?'<button class="small ghost" onclick="desfazerTirar();fechar()">Desfazer a última retirada</button>':'')+'</p>';
+h+='<h3>Adicionar ingrediente</h3><div class="row"><input id="ning-nome" placeholder="Ingrediente"><input id="ning-qtd" type="number" placeholder="Qtd"><input id="ning-un" placeholder="Unidade, ex: g"><button onclick="addIng(\''+id+'\')">Adicionar</button></div>';
+h+='<p><button class="ghost" onclick="fechar()">Fechar (Esc)</button></p>';
+document.getElementById("modal").innerHTML='<button class="small ghost" style="float:right" onclick="fechar()">X Fechar</button>'+h;
+document.getElementById("modalBack").style.display="flex";
+}
+function fechar(){document.getElementById("modalBack").style.display="none"}
+function mudarMult(chave,delta){
+var v=(estado.mult[chave]||1)+delta; if(v<0.5)v=0.5; if(v>3)v=3;
+estado.mult[chave]=v; recalcular(); salvar(); render();
+var partes=chave.split("|"); abrirPrato(partes[0],Number(partes[1]),Number(partes[2]),Number(partes[3]));
+}
+function editarIng(id,i,campo,valor){
+if(campo===1){estado.pratos[id].ing[i][1]=Number(valor)||0}else{estado.pratos[id].ing[i][campo]=valor}
+recalcular(); salvar(); render();
+}
+function tirarIng(id,i){
+estado.pratos[id].ing.splice(i,1);
+recalcular(); salvar(); render(); abrirPrato(contextoPrato.id,contextoPrato.di,contextoPrato.ri,contextoPrato.pi);
+}
+function addIng(id){
+var n=document.getElementById("ning-nome").value.trim();
+var q=Number(document.getElementById("ning-qtd").value)||0;
+var u=document.getElementById("ning-un").value.trim()||"un";
+if(!n||!q){alert("Digite o ingrediente e a quantidade.");return}
+estado.pratos[id].ing.push([n,q,u,"Mercado"]);
+recalcular(); salvar(); render(); abrirPrato(contextoPrato.id,contextoPrato.di,contextoPrato.ri,contextoPrato.pi);
+}
+function recalcular(){
+var antigo=estado.compras;
+var novo=construirCompras(estado.plano, estado.pratos, estado.mult);
+for(var k in novo){
+if(antigo[k]){novo[k].comprado=antigo[k].comprado;novo[k].custo=antigo[k].custo;novo[k].pagoPor=antigo[k].pagoPor;novo[k].emCasa=antigo[k].emCasa}
+}
+estado.compras=novo;
+}
+function renderCompras(){
+var cats={};
+for(var k in estado.compras){var it=estado.compras[k];if(!cats[it.cat])cats[it.cat]=[];cats[it.cat].push(it)}
+var total=0,comprados=0,totalItens=0;
+for(var k2 in estado.compras){totalItens+=1;if(estado.compras[k2].comprado)comprados+=1;if(!estado.compras[k2].emCasa)total+=Number(estado.compras[k2].custo||0)}
+var h='<div class="card"><h2 style="margin-top:0">Lista de compras, tudo para comprar no Quebec</h2><p><button class="small" onclick="filtroCompras=\'todas\';renderCompras()">Todas</button> <button class="small" onclick="filtroCompras=\'falta\';renderCompras()">Falta comprar</button> <button class="small" onclick="filtroCompras=\'compradas\';renderCompras()">Já compradas</button></p><p><strong>'+comprados+' de '+totalItens+' itens comprados.</strong> Total com preço lançado até agora: <strong>'+dinheiro(total)+'</strong>. O total do chalé entra na aba Contas e acerto.</p><p class="muted">Marque Comprado, coloque o preço em dólares canadenses e diga quem pagou. Se você já tinha em casa, marque Já tinha em casa. O custo vira 0 dólar e o item continua na lista para controle.</p>';
+for(var c in cats){
+h+='<h3>'+c+'</h3><div class="scroll"><table><tr><th>Item</th><th>Qtd</th><th>Comprado</th><th>Custo</th><th>Quem pagou</th></tr>';
+for(var i=0;i<cats[c].length;i++){
+var it=cats[c][i];
+if(filtroCompras==='falta' && it.comprado){continue}
+if(filtroCompras==='compradas' && !it.comprado){continue}
+var key=it.nome+" | "+it.un;
+h+='<tr class="'+(it.comprado?'comprado':'')+'"><td><strong>'+it.nome+'</strong>'+(it.obs?'<br><span class="muted">'+it.obs+'</span>':'')+'<br><label style="font-weight:400"><input type="checkbox" style="width:auto" '+(it.emCasa?'checked':'')+' onchange="casa(\''+key.replace(/'/g,"")+'\',this.checked)"> Já tinha em casa, custo 0 dólar</label></td><td class="num">'+fmtQtd(it.qtd)+' '+it.un+'</td><td><input type="checkbox" style="width:auto" '+(it.comprado?'checked':'')+' onchange="comprado(\''+key.replace(/'/g,"")+'\',this.checked)"></td><td><input type="text" inputmode="decimal" placeholder="0,00" value="'+it.custo+'" '+(it.emCasa?'disabled':'')+' onchange="custoItem(\''+key.replace(/'/g,"")+'\',this.value)"></td><td><select onchange="pagoItem(\''+key.replace(/'/g,"")+'\',this.value)"><option value="">Ninguém</option><option value="D" '+(it.pagoPor==="D"?"selected":"")+'>D, Dedo</option><option value="R" '+(it.pagoPor==="R"?"selected":"")+'>R, Rabo</option></select></td></tr>';
+}
+h+='</table></div>';
+}
+h+='<p><button class="ghost" onclick="copiarLista()">Copiar lista para enviar</button> <button class="ghost" onclick="window.print()">Imprimir</button></p></div>';
+document.getElementById("view-compras").innerHTML=h;
+}
+function keySeguro(s){return s}
+function comprado(k,v){estado.compras[k].comprado=v;salvar();renderCompras()}
+function casa(k,v){estado.compras[k].emCasa=v;if(v){estado.compras[k].custo="0"}salvar();render()}
+function custoItem(k,v){estado.compras[k].custo=v;salvar();renderContas()}
+function pagoItem(k,v){estado.compras[k].pagoPor=v;salvar();renderContas()}
+function copiarLista(){
+var t="Lista de compras, Chalé de Natal 2026\n";
+for(var k in estado.compras){var it=estado.compras[k];t+=(it.comprado?"[x] ":"[ ] ")+fmtQtd(it.qtd)+" "+it.un+" "+it.nome+" ("+it.cat+")\n"}
+if(navigator.clipboard){navigator.clipboard.writeText(t);alert("Lista copiada.")}else{alert(t)}
+}
+function redefinir(){
+if(!confirm("Apagar todos os preços, marcas e mudanças de todo mundo e voltar ao plano inicial?"))return;
+localStorage.removeItem(CHAVE);estado=padraoEstado();salvar();render();
+}
+function renderContas(){
+var totalCompras=0,pagoD=0,pagoR=0;
+for(var k in estado.compras){
+var it=estado.compras[k];
+var c=it.emCasa?0:Number(it.custo||0);
+totalCompras+=c;
+if(it.pagoPor==="D")pagoD+=c;
+if(it.pagoPor==="R")pagoR+=c;
+}
+var custoChale=Number(estado.chale.custo||0);
+if(estado.chale.pagoPor==="D")pagoD+=custoChale;
+if(estado.chale.pagoPor==="R")pagoR+=custoChale;
+var total=totalCompras+custoChale;
+var parte=total/2;
+var faltaD=parte-pagoD;
+var faltaR=parte-pagoR;
+var semPreco=0, semPagador=0, semPagadorValor=0;
+for(var kk in estado.compras){var ii=estado.compras[kk]; if(!ii.emCasa && Number(ii.custo||0)===0){semPreco+=1} if(!ii.emCasa && Number(ii.custo||0)>0 && !ii.pagoPor){semPagador+=1; semPagadorValor+=Number(ii.custo)}}
+var h='<div class="card"><h2 style="margin-top:0">Contas e acerto, dividido por 2</h2>';
+if(semPreco>0){h+='<p class="warn">Atenção: '+semPreco+' itens ainda estão sem preço lançado. O acerto só fica completo quando todos tiverem preço.</p>'}
+if(semPagador>0){h+='<p class="warn">Atenção: '+semPagador+' itens com custo, no total de '+dinheiro(semPagadorValor)+', estão sem quem pagou. Eles entram no total, mas não são creditados nem para D nem para R.</p>'}
+if(Number(estado.chale.custo||0)===0){h+='<p class="warn">Atenção: o custo do chalé ainda não foi confirmado. O total acima vale 0 para o chalé até você lançar o valor.</p>'};
+h+='<p>Só D, Dedo, e R, Rabo, pagam. Tudo é dividido por 2, em partes iguais. Se uma pessoa quiser pagar mais que a outra, não tem problema. O acerto mostra o que falta, ou o que ela tem a receber.</p>';
+h+='<label>Custo do chalé em dólares canadenses</label><input type="number" min="0" step="0.01" placeholder="Coloque o valor confirmado" value="'+estado.chale.custo+'" onchange="estado.chale.custo=this.value;salvar();renderContas()">';
+h+='<label>Quem pagou o chalé</label><select onchange="estado.chale.pagoPor=this.value;salvar();renderContas()"><option value="">Ninguém ainda</option><option value="D" '+(estado.chale.pagoPor==="D"?"selected":"")+'>D, Dedo</option><option value="R" '+(estado.chale.pagoPor==="R"?"selected":"")+'>R, Rabo</option></select>';
+h+='<p class="muted">'+estado.chale.obs+'</p>';
+h+='<div class="grid"><div class="card"><div class="muted">Total de compras com preço lançado</div><div class="big">'+dinheiro(totalCompras)+'</div></div><div class="card"><div class="muted">Custo do chalé</div><div class="big">'+dinheiro(custoChale)+'</div></div><div class="card"><div class="muted">Total geral</div><div class="big">'+dinheiro(total)+'</div></div><div class="card"><div class="muted">Cada um paga, total dividido por 2</div><div class="big">'+dinheiro(parte)+'</div></div></div>';
+var transf="";
+if(faltaD>0.009 && faltaR<-0.009){transf='<p class="ok">Para zerar: D transfere '+dinheiro(Math.min(faltaD,-faltaR))+' para R.</p>'}
+else if(faltaR>0.009 && faltaD<-0.009){transf='<p class="ok">Para zerar: R transfere '+dinheiro(Math.min(faltaR,-faltaD))+' para D.</p>'}
+else if(faltaD>0.009 && faltaR>0.009){transf='<p class="warn">Os dois ainda devem, porque há custo sem quem pagou. Lance quem pagou em cada item para saber para quem transferir.</p>'}
+h+=transf;
+h+='<div class="grid"><div class="card"><h3 style="margin-top:0">D, Dedo</h3><p>Já pagou: <strong>'+dinheiro(pagoD)+'</strong></p><p>'+(faltaD>0.009?'Ainda falta pagar: <span class="warn">'+dinheiro(faltaD)+'</span>':(faltaD<-0.009?'Pagou a mais. Tem a receber: <span class="ok">'+dinheiro(-faltaD)+'</span>':'<span class="ok">Acerto feito. Não falta nada.</span>'))+'</p></div><div class="card"><h3 style="margin-top:0">R, Rabo</h3><p>Já pagou: <strong>'+dinheiro(pagoR)+'</strong></p><p>'+(faltaR>0.009?'Ainda falta pagar: <span class="warn">'+dinheiro(faltaR)+'</span>':(faltaR<-0.009?'Pagou a mais. Tem a receber: <span class="ok">'+dinheiro(-faltaR)+'</span>':'<span class="ok">Acerto feito. Não falta nada.</span>'))+'</p></div></div>';
+h+='<h3>Detalhes de cada custo</h3><table><tr><th>Item</th><th>Custo</th><th>Quem pagou</th><th>Comprado</th></tr>';
+if(custoChale>0){h+='<tr><td><strong>Chalé, 23 a 27 de dezembro</strong></td><td>'+dinheiro(custoChale)+'</td><td>'+(estado.chale.pagoPor||"Ninguém")+'</td><td>A confirmar</td></tr>'} else {h+='<tr><td><strong>Chalé, 23 a 27 de dezembro</strong></td><td>Sem preço lançado</td><td>'+(estado.chale.pagoPor||"Ninguém")+'</td><td>A confirmar</td></tr>'}
+for(var k2 in estado.compras){
+var it2=estado.compras[k2];
+if(it2.emCasa){h+='<tr><td>'+it2.nome+' <span class="muted">, já tinha em casa</span></td><td>$ 0,00</td><td>'+(it2.pagoPor||"Ninguém")+'</td><td>'+(it2.comprado?"Sim":"Não")+'</td></tr>'}
+else if(Number(it2.custo||0)>0){h+='<tr><td>'+it2.nome+'</td><td>'+dinheiro(it2.custo)+'</td><td>'+(it2.pagoPor||"Ninguém")+'</td><td>'+(it2.comprado?"Sim":"Não")+'</td></tr>'}
+else{h+='<tr><td>'+it2.nome+'</td><td>Sem preço lançado</td><td>'+(it2.pagoPor||"Ninguém")+'</td><td>'+(it2.comprado?"Sim":"Não")+'</td></tr>'}
+}
+h+='</table><p class="muted">Itens sem preço lançado não entram no total. Coloque o preço na lista de compras para o acerto ficar completo.</p>';
+h+='<h3>Exportar e importar os dados</h3><p class="muted">Os dados já são compartilhados no servidor. Exporte só como cópia de segurança, e importe para restaurar essa cópia para todo mundo.</p><p><button class="ghost" onclick="exportar()">Exportar dados</button> <label class="ghost" style="display:inline-block;padding:10px 14px;border:1px solid #14532d;border-radius:10px;cursor:pointer">Importar dados<input type="file" accept="application/json" style="display:none" onchange="importar(this)"></label> <button class="danger" onclick="redefinir()">Redefinir tudo</button></p><p class="muted">Redefinir tudo apaga preços, marcas, quem pagou e todas as mudanças de pratos e ingredientes, e volta ao plano inicial.</p></div>';
+document.getElementById("view-contas").innerHTML=h;
+}
+function exportar(){
+var blob=new Blob([JSON.stringify(estado)],{type:"application/json"});
+var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="chale-natal-2026.json"; a.click();
+}
+function importar(inp){
+var f=inp.files[0]; if(!f){return}
+var r=new FileReader();
+r.onload=function(){try{estado=JSON.parse(r.result);salvar();render();alert("Dados importados e salvos no servidor para todo mundo.")}catch(e){alert("Arquivo inválido.")}};
+r.readAsText(f);
+}
+if(document.getElementById('app').classList.contains('hidden')===false){render()}
+</script>
+</body>
+</html>
