@@ -434,7 +434,7 @@ document.getElementById("view-compras").innerHTML=h;
 function keySeguro(s){return s}
 function comprado(k,v){estado.compras[k].comprado=v;salvar();renderCompras()}
 function casa(k,v){estado.compras[k].emCasa=v;if(v){estado.compras[k].custo="0"}salvar();render()}
-function custoItem(k,v){estado.compras[k].custo=normalizarNumero(v);salvar();renderContas()}
+function custoItem(k,v){estado.compras[k].custo=normalizarNumero(v);salvar();render()}
 function custoDoChale(v){estado.chale.custo=normalizarNumero(v);salvar();renderContas()}
 function pagoItem(k,v){estado.compras[k].pagoPor=v;salvar();renderContas()}
 function copiarLista(){
